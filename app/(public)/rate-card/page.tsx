@@ -1,8 +1,15 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 
 import { buttonClasses } from "@/components/ui/button";
 import { formatRevisions, formatZar } from "@/lib/services/format";
 import { getActiveServices } from "@/lib/services/get-active-services";
+
+export const metadata: Metadata = {
+  title: "Rate Card | JUMP GRAPHICS",
+  description:
+    "Current JUMP GRAPHICS rates for design services, with revisions included.",
+};
 
 const stableUrlNote =
   "This page is the destination of our printed QR code, so it remains a stable URL.";

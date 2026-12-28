@@ -1,9 +1,15 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 
 import { buttonClasses } from "@/components/ui/button";
 import { brand } from "@/config/brand";
 import { getBusinessSettings } from "@/lib/business-settings/get-business-settings";
 import { whatsappUrl } from "@/lib/utils/whatsapp";
+
+export const metadata: Metadata = {
+  title: `${brand.name} | Design that elevates brands.`,
+  description: brand.description,
+};
 
 const steps = [
   {

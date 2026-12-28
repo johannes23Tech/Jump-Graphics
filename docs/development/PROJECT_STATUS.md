@@ -462,6 +462,24 @@ with the owner role.
   supplied by the business.
 - Manual browser check of admin designer management and audit log pages.
 
+## Deployment
+
+**Live URL:** https://jump-graphics.vercel.app/
+
+- Production walkthrough against the Vercel deployment passed with no console or
+  runtime errors: public pages (home, services with 33 active services and no
+  Restaurant Menu Package, rate card, contact, login, register, legal
+  placeholders), protected-route redirects for `/account`, `/admin`, and
+  `/designer`, owner sign-in and account page, order intake, all admin pages
+  (orders, designers, services, messages, settings, audit), role-gated designer
+  workspace access denial for non-designers, and sign-out.
+- Fixed default `Create Next App` metadata by setting JUMP GRAPHICS metadata in
+  `app/layout.tsx` and per-page metadata for home, services, rate card, and
+  contact.
+- The custom domain `jump-graphics.app` is not configured; the site currently
+  runs on the `jump-graphics.vercel.app` domain. Supabase Auth Site URL and
+  Redirect URLs should match the active domain.
+
 ## Existing app baseline
 
 The App Router lives at the project root in `app/`. `app/layout.tsx` remains the

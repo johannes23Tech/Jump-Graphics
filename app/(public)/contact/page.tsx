@@ -1,8 +1,15 @@
+import type { Metadata } from "next";
+
 import { ContactForm } from "@/components/contact/contact-form";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { brand } from "@/config/brand";
 import { getBusinessSettings } from "@/lib/business-settings/get-business-settings";
 import { whatsappUrl } from "@/lib/utils/whatsapp";
+
+export const metadata: Metadata = {
+  title: "Contact | JUMP GRAPHICS",
+  description: `Get in touch with ${brand.name} by phone, email or WhatsApp, or send a project message.`,
+};
 
 const contactLinkClasses =
   "text-brand-black underline decoration-brand-gold underline-offset-4 transition-colors hover:text-brand-gold-dark";

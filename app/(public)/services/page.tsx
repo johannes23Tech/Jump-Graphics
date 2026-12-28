@@ -1,9 +1,16 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 
 import { buttonClasses } from "@/components/ui/button";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { formatRevisions, formatZar } from "@/lib/services/format";
 import { getActiveServices } from "@/lib/services/get-active-services";
+
+export const metadata: Metadata = {
+  title: "Services & Pricing | JUMP GRAPHICS",
+  description:
+    "Browse current graphic design services and starting prices in South African rand.",
+};
 
 export default async function ServicesPage() {
   const services = await getActiveServices();
