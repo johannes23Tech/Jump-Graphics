@@ -1,0 +1,124 @@
+"use client";
+
+import Link from "next/link";
+import { useActionState } from "react";
+
+import { Alert, AlertDescription } from "@/components/ui/alert";
+import { Button } from "@/components/ui/button";
+import { Label } from "@/components/ui/label";
+import { initialFulfilmentFormState } from "@/lib/orders/action-state";
+import { assignDesigner, unassignDesigner } from "@/lib/orders/fulfilment-actions";
+import type { DesignerOption } from "@/lib/orders/fulfilment-types";
+
+export function AssignDesignerForm({
+  orderId,
+  designers,
+}: {
+  orderId: string;
+  designers: DesignerOption[];
+}) {
+  const [state, formAction, isPending] = useActionState(
+    assignDesigner,
+    initialFulfilmentFormState,
+  );
+
+  if (designers.length === 0) {
+    return (
+      <Alert variant="info">
+        <AlertDescription>
+          No users have the designer role yet.{" "}
+          <Link
+            href="/admin/designers"
+            className="font-medium underline underline-offset-4"
+          >
+            Open Designers
+          </Link>{" "}
+          to grant the designer role to a registered account.
+        </AlertDescription>
+      </Alert>
+    );
+  }
+
+  return (
+    <form action={formAction} className="space-y-4">
+      <input type="hidden" name="orderId" value={orderId} />
+
+      {state.status === "error" && state.message ? (
+        <Alert variant="danger">
+          <AlertDescription>{state.message}</AlertDescription>
+        </Alert>
+      ) : null}
+
+      {state.status === "success" && state.message ? (
+        <Alert variant="success">
+          <AlertDescription>{state.message}</AlertDescription>
+        </Alert>
+      ) : null}
+
+      <div className="space-y-2">
+        <Label htmlFor={`assign-designer-${orderId}`}>Assign designer</Label>
+        <div className="flex flex-col gap-3 sm:flex-row">
+          <select
+            id={`assign-designer-${orderId}`}
+            name="designerId"
+            required
+            defaultValue=""
+            className="h-11 w-full rounded-md border border-neutral-300 bg-white px-3 text-sm text-brand-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold"
+          >
+            <option value="" disabled>
+              Select a designer
+            </option>
+            {designers.map((designer) => (
+              <option key={designer.id} value={designer.id}>
+                {designer.fullName ?? "Unnamed designer"}
+                {designer.email ? ` (${designer.email})` : ""}
+              </option>
+            ))}
+          </select>
+          <Button
+            type="submit"
+            variant="gold"
+            size="md"
+            className="sm:w-auto"
+            disabled={isPending}
+          >
+            {isPending ? "Assigning…" : "Assign designer"}
+          </Button>
+        </div>
+      </div>
+    </form>
+  );
+}
+
+export function UnassignDesignerButton({
+  orderId,
+  designerId,
+}: {
+  orderId: string;
+  designerId: string;
+}) {
+  const [state, formAction, isPending] = useActionState(
+    unassignDesigner,
+    initialFulfilmentFormState,
+  );
+
+  return (
+    <form action={formAction} className="space-y-2">
+      <input type="hidden" name="orderId" value={orderId} />
+      <input type="hidden" name="designerId" value={designerId} />
+
+      <Button
+        type="submit"
+        variant="outline"
+        size="sm"
+        disabled={isPending}
+      >
+        {isPending ? "Removing…" : "Remove"}
+      </Button>
+
+      {state.status === "error" && state.message ? (
+        <p className="text-xs text-red-700">{state.message}</p>
+      ) : null}
+    </form>
+  );
+}
