@@ -332,6 +332,136 @@
 - Manually confirm the order creation, proof upload, and admin verification
   flows in the browser with a real signed-in account.
 
+## Milestone 6
+
+**Status: Complete (migration 0007 applied and verified)**
+
+### Added
+
+- SQL migration `supabase/migrations/0007_designer_fulfilment_and_revisions.sql`
+  (applied):
+  - `user_has_role()` security-definer helper.
+  - `order_assignments` table with RLS: designers may read only their own
+    assignments; users with `orders.manage` can read/insert/delete; inserts
+    require the target user to hold the `designer` role and the order to be
+    `awaiting_payment`, `in_progress`, or `delivered`.
+  - `is_assigned_to_order()` security-definer helper that re-checks the user
+    still holds the `designer` role, so revoking the role removes access.
+  - `orders_select_assigned_designer` policy so assigned designers can read
+    only their assigned orders (no customer payment/contact data exposure).
+  - `order_revisions` table (select-only for authenticated; writes only via
+    RPCs).
+  - `order_deliverables` table with insert limited to the assigned designer
+    while the order is `in_progress` and paths prefixed by the order id.
+  - Security-definer RPCs: `request_order_revision()` (customer, delivered
+    orders only, enforces per-order `revisions_included`), `accept_order_delivery()`
+    (customer, delivered → completed), and `mark_order_delivered()` (assigned
+    designer or `orders.manage`, requires at least one deliverable, resolves
+    open revisions, `in_progress` → `delivered`).
+  - Private `order-deliverables` storage bucket (10 MB; PDF/PNG/JPG/WEBP/ZIP)
+    with upload/select/orphan-delete policies.
+- Fulfilment data layer: `lib/orders/fulfilment-types.ts`,
+  `lib/orders/deliverables.ts`, `lib/orders/fulfilment-format.ts`, and
+  `lib/orders/fulfilment-actions.ts` (assign/unassign designer, upload
+  deliverable, mark delivered, request revision, accept delivery, cancel
+  order).
+- Designer workspace:
+  - `app/(protected)/designer/page.tsx` — assigned orders list.
+  - `app/(protected)/designer/orders/[id]/page.tsx` — order brief, revisions,
+    deliverables, upload form, and mark-delivered control.
+  - `components/designer/deliverable-upload-form.tsx` and
+    `components/designer/mark-delivered-form.tsx`.
+- Customer order page (`/account/orders/[id]`): delivery and revision card
+  with deliverable links, revision history, rounds remaining, accept-delivery
+  and revision-request forms.
+- Admin order page (`/admin/orders/[id]`): design team card (assign/unassign),
+  deliverables and revisions card, and order cancellation card.
+- `/account` shows Designer workspace and Admin links based on roles.
+- `proxy.ts` protects `/designer` routes; `next.config.ts` server action body
+  limit raised to `15mb` for 10 MB deliverables.
+
+### Verification
+
+- `0007_designer_fulfilment_and_revisions.sql` applied ("Success. No rows
+  returned") and verified live with temporary customer, other-customer,
+  designer, second-designer, and admin users plus test orders/payments (101
+  checks passed, all test data/users/storage objects removed; final state: 1
+  owner auth user, 0 orders/payments/assignments/revisions/deliverables).
+- Assignment RLS: only `orders.manage` can assign, the target must hold the
+  `designer` role, duplicates and non-designer targets are rejected, and
+  cancelled/completed orders cannot receive assignments.
+- Designers read only assigned orders/assignments/deliverables/revisions;
+  unassigned designers and other customers see none. `is_assigned_to_order()`
+  and order visibility both fail after the designer role is revoked.
+- Deliverable uploads (storage + row) work only for the assigned designer
+  while the order is `in_progress`; uploads while `awaiting_payment`, by the
+  customer, by an admin, or by an unassigned designer are denied. Private
+  signed URLs work for the owning customer, assigned designer, and admin only;
+  referenced objects cannot be deleted by the designer, while orphan objects
+  can.
+- `mark_order_delivered()` requires `in_progress` plus at least one
+  deliverable, is denied to customers/unassigned designers, and resolves open
+  revisions with the designer as resolver. `request_order_revision()` is
+  customer-only, delivered-only, enforces message length, returns the order to
+  `in_progress`, and rejects a third round (two included). `accept_order_delivery()`
+  is customer-only and moves delivered → completed.
+- Admin cancellation of an order works through RLS while customers cannot
+  cancel directly; anonymous access to all new RPCs is denied.
+- `npm run lint`, `npx tsc --noEmit`, and `npm run build` all pass.
+
+### Remaining / pending
+
+- Manual browser check of designer, customer, and admin fulfilment flows.
+
+## Milestone 7
+
+**Status: Complete (verified live)**
+
+Migration 0007 is applied; owner account `Thato.admin@jumpgraphics.com` exists
+with the owner role.
+
+### Added
+
+- Audit logging helper `lib/audit/log.ts` (`recordAuditEvent`, best-effort).
+- Audit events recorded for order creation/cancellation/designer assignment/
+  deliverable upload/delivery/acceptance/revision requests, payment proof
+  submission/review, EFT details, business settings, services, and designer
+  role grants/revocations.
+- Designer role management:
+  - `lib/designers/actions.ts` (`grantDesignerRole`, `revokeDesignerRole`)
+    gated by `designers.manage`, using the admin client after the permission
+    check.
+  - `components/admin/designer-role-form.tsx`.
+  - `app/(protected)/admin/designers/page.tsx`.
+- Audit log viewer `app/(protected)/admin/audit/page.tsx` gated by
+  `audit.read`, reading `audit_logs` via the user-scoped client with actor
+  profile labels.
+- Admin landing page (`/admin`) now links to Designers and Audit log based on
+  permissions and updated copy.
+- Placeholder legal pages `/policies/terms` and `/policies/privacy` with
+  honest placeholder copy (footer links now resolve).
+
+### Verification
+
+- `npm run lint`, `npx tsc --noEmit`, and `npm run build` all pass.
+- Live verification (included in the 101-check Milestone 6 run): designer role
+  revocation removes order and deliverable access; audit log append works for
+  authenticated users without returning the row; customers and designers cannot
+  read audit rows, admins can read them, and API update/delete of audit rows is
+  denied; admin order cancellation is verified; all temporary test data/users
+  were cleaned up.
+- Final state after verification: 1 auth user (owner), 0 orders, 0 payments,
+  0 assignments, 0 revisions, 0 deliverables, 0 audit test rows, 0 storage
+  residue.
+
+### Remaining / pending
+
+- New designer accounts register at `/register` and are promoted from
+  `/admin/designers`.
+- Final legal copy for `/policies/terms` and `/policies/privacy` still to be
+  supplied by the business.
+- Manual browser check of admin designer management and audit log pages.
+
 ## Existing app baseline
 
 The App Router lives at the project root in `app/`. `app/layout.tsx` remains the
