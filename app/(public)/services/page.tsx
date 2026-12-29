@@ -69,13 +69,17 @@ export default async function ServicesPage() {
                         {service.description}
                       </p>
                     </CardHeader>
-                    <div className="mt-auto flex items-center justify-between gap-4 border-t border-neutral-100 px-6 py-4">
-                      <span className="text-xs font-semibold uppercase tracking-wide text-neutral-600">
+                    <div className="mt-auto flex items-center justify-between gap-3 border-t border-neutral-100 px-6 py-4">
+                      <span className="min-w-0 text-xs font-semibold uppercase tracking-wide text-neutral-600">
                         {formatRevisions(service.revisionsIncluded)}
                       </span>
                       <Link
                         href={`/account/orders/new?service=${encodeURIComponent(service.slug)}`}
-                        className={buttonClasses("outline", "sm")}
+                        className={buttonClasses(
+                          "outline",
+                          "sm",
+                          "shrink-0 whitespace-nowrap",
+                        )}
                       >
                         Order this design
                       </Link>

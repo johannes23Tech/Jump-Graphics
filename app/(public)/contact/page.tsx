@@ -94,6 +94,7 @@ export default async function ContactPage() {
                     <div className="mt-3">
                       <CopyEmailButton
                         email={settings.email}
+                        showEmail={false}
                         className="px-3 py-2 text-xs"
                       />
                     </div>

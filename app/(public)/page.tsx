@@ -102,10 +102,10 @@ export default async function HomePage() {
               className="hero-animate text-xs font-bold uppercase tracking-[0.22em] text-brand-gold-dark sm:text-sm"
               style={{ animationDelay: "0ms" }}
             >
-              {brand.tagline.toUpperCase()}.
+              {brand.tagline.toUpperCase()}
             </p>
             <h1
-              className="hero-animate mt-5 max-w-2xl text-balance text-[2.65rem] font-black leading-[0.98] tracking-[-0.04em] text-brand-black sm:text-6xl lg:text-7xl"
+              className="hero-animate mt-5 max-w-2xl text-balance text-[2.35rem] font-black leading-[1.02] tracking-[-0.04em] text-brand-black sm:text-6xl sm:leading-[0.98] lg:text-7xl"
               style={{ animationDelay: "120ms" }}
             >
               YOUR IDEAS.

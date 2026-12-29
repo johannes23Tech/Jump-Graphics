@@ -12,6 +12,7 @@ export type PortfolioItem = {
   width: number;
   height: number;
   alt: string;
+  fit?: "cover" | "contain";
 };
 
 export const portfolioFilters = [
@@ -56,6 +57,7 @@ export const portfolioItems: PortfolioItem[] = [
     image: "/portfolio/brand-identity.svg",
     width: 1200,
     height: 900,
+    fit: "contain",
     alt: "Sample brand identity mockup showing business cards and letterhead for Kopano.",
   },
   {
@@ -76,6 +78,7 @@ export const portfolioItems: PortfolioItem[] = [
     image: "/portfolio/product-branding.svg",
     width: 1200,
     height: 900,
+    fit: "contain",
     alt: "Sample packaging mockup for a fictional skincare brand named Lerato.",
   },
   {

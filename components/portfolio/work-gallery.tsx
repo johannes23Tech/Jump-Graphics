@@ -95,7 +95,10 @@ export function WorkGallery() {
                     height={item.height}
                     unoptimized
                     loading="lazy"
-                    className="relative h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                    className={cn(
+                      "relative h-full w-full transition-transform duration-700 ease-out group-hover:scale-[1.03]",
+                      item.fit === "contain" ? "object-contain" : "object-cover",
+                    )}
                   />
                   <span className="absolute left-4 top-4 rounded-full bg-white/95 px-3 py-1 text-xs font-semibold text-brand-black shadow-sm">
                     {item.category}

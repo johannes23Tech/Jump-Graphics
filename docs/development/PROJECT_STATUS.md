@@ -462,6 +462,68 @@ with the owner role.
   supplied by the business.
 - Manual browser check of admin designer management and audit log pages.
 
+## UI/UX modernization
+
+**Status: Complete (local verification passed; deployed with the latest push)**
+
+### Added / changed
+
+- Brand palette tokens in `app/globals.css`: charcoal (`brand-black`), warm
+  off-white surface (`brand-surface`), mustard-gold (`brand-gold` /
+  `brand-gold-light` / AA-safe `brand-gold-dark`), plus hero gradient, grain,
+  grid-line, charcoal glow and footer-accent backgrounds.
+- Motion and feedback utilities: hero entrance stagger, hover float/drift,
+  IntersectionObserver scroll reveals (`components/ui/reveal.tsx`, reduced-motion
+  safe), skeleton shimmer (`components/ui/skeleton.tsx` + `loading.tsx` for
+  services, rate card and auth), gold nav underline, button press scale,
+  card lift, and a thin gold route progress bar
+  (`components/layout/route-progress.tsx`, Suspense-wrapped for Cache
+  Components). Global `prefers-reduced-motion` rules in `app/globals.css`.
+- Landing page overhaul in `app/(public)/page.tsx`:
+  - Split hero with staggered copy and a three-image tilted mockup stack.
+  - Client-types trust strip (Individuals, Churches, Businesses, Organisations).
+  - Filterable "Selected Work" gallery with accessible lightbox
+    (`components/portfolio/work-gallery.tsx`, `config/portfolio.ts`), clear
+    "illustrative sample concept" labelling, and six custom SVG sample mockups
+    in `public/portfolio/`.
+  - Grid-line "How It Works" with the Step 03 EFT-verification note.
+  - Charcoal "Why JUMP GRAPHICS" band with the "eligible standard orders"
+    revision clarification.
+  - White CTA band with copyable email and prefilled WhatsApp inquiry.
+- Header/footer shell:
+  - `components/layout/site-header.tsx` + `header-nav.tsx` — active nav
+    underline, mobile menu, and auth-aware "Client portal" / "My account" link
+    (static fallback header inside Suspense).
+  - `components/layout/site-footer.tsx` — charcoal footer, gold accent, legal
+    naming updated to JUMP GRAPHICS, fixed copyright spacing, copyable email,
+    prefilled WhatsApp.
+  - `components/ui/copy-email-button.tsx` — clipboard with fallback and
+    "Copied!" feedback; the real contact email from `business_settings`
+    (`hello@jumpstudio.co.za`) is preserved.
+- Public pages redesigned: `/services` (cards + single gold "Contact us" CTA),
+  `/rate-card` (QR stable-URL note + gold "Order a design"), `/contact`
+  (channel cards, copy email, prefilled WhatsApp), legal pages, `/login`,
+  `/register`, and a branded `app/not-found.tsx` 404 page.
+- Protected areas: `app/(protected)/admin/page.tsx` rewritten as a dashboard
+  with one primary "Review orders" CTA plus permission-gated tool cards;
+  account, orders and designer pages updated with eyebrows, skeletons and
+  action-specific button labels. All forms now show inline pending labels
+  ("Uploading slip…", "Saving service changes…", etc.), `aria-busy`, danger
+  styling for destructive actions, and accessible hints/error states.
+- Branding standardised to JUMP GRAPHICS (`config/brand.ts` removed the
+  `JUMP STUDIO` parent); copy remains honest with no fabricated prices, stats,
+  testimonials or turnaround claims.
+
+### Verification
+
+- `npm run lint`, `npx tsc --noEmit`, and `npm run build` all pass (28 routes).
+- Local headless Chrome checks at 1280px and 375px across the home page,
+  services, rate card, contact, login, register, legal pages and 404: no console
+  or runtime errors, no horizontal overflow, images load, gallery filters and
+  lightbox (Escape/focus/scroll lock) work, copy-email feedback works, WhatsApp
+  links are prefilled, signed-out header shows "Client portal", and reduced
+  motion disables animations.
+
 ## Deployment
 
 **Live URL:** https://jump-graphics.vercel.app/

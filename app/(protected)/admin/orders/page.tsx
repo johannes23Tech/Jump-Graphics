@@ -8,6 +8,7 @@ import {
   AlertTitle,
 } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
+import { buttonClasses } from "@/components/ui/button";
 import { Card, CardHeader } from "@/components/ui/card";
 import { AuthorizationError, requirePermission } from "@/lib/auth/require-role";
 import { orderStatusBadgeVariant, orderStatusLabel } from "@/lib/orders/format";
@@ -201,9 +202,9 @@ async function OrdersContent() {
               </div>
               <Link
                 href={`/admin/orders/${order.id}`}
-                className="inline-flex h-9 shrink-0 items-center justify-center rounded-md border border-brand-black px-3 text-sm font-medium tracking-wide text-brand-black transition-colors hover:bg-brand-black hover:text-white"
+                className={buttonClasses("outline", "sm", "shrink-0")}
               >
-                View order
+                View order details
               </Link>
             </CardHeader>
           </Card>

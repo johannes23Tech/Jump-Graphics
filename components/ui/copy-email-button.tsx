@@ -9,12 +9,14 @@ type CopyEmailButtonProps = {
   email: string;
   tone?: "light" | "dark";
   className?: string;
+  showEmail?: boolean;
 };
 
 export function CopyEmailButton({
   email,
   tone = "light",
   className,
+  showEmail = true,
 }: CopyEmailButtonProps) {
   const [copied, setCopied] = useState(false);
   const timeoutRef = useRef<number | null>(null);
@@ -26,22 +28,36 @@ export function CopyEmailButton({
   }, []);
 
   async function copyEmail() {
+    const copyWithSelection = () => {
+      const textarea = document.createElement("textarea");
+      textarea.value = email;
+      textarea.setAttribute("readonly", "");
+      textarea.style.position = "fixed";
+      textarea.style.opacity = "0";
+      document.body.appendChild(textarea);
+      textarea.select();
+      const ok = document.execCommand("copy");
+      document.body.removeChild(textarea);
+      return ok;
+    };
+
     try {
+      let copied = false;
+
       if (navigator.clipboard?.writeText) {
-        await navigator.clipboard.writeText(email);
-      } else {
-        const textarea = document.createElement("textarea");
-        textarea.value = email;
-        textarea.setAttribute("readonly", "");
-        textarea.style.position = "fixed";
-        textarea.style.opacity = "0";
-        document.body.appendChild(textarea);
-        textarea.select();
-        document.execCommand("copy");
-        document.body.removeChild(textarea);
+        try {
+          await navigator.clipboard.writeText(email);
+          copied = true;
+        } catch {
+          copied = false;
+        }
       }
 
-      setCopied(true);
+      if (!copied) {
+        copied = copyWithSelection();
+      }
+
+      setCopied(copied);
       if (timeoutRef.current) window.clearTimeout(timeoutRef.current);
       timeoutRef.current = window.setTimeout(() => setCopied(false), 2200);
     } catch {
@@ -70,10 +86,11 @@ export function CopyEmailButton({
         )}
         aria-hidden="true"
       />
-      <span className="truncate">{email}</span>
+      {showEmail ? <span className="truncate">{email}</span> : null}
       <span
         className={cn(
-          "ml-1 inline-flex shrink-0 items-center gap-1 text-xs font-bold",
+          "inline-flex shrink-0 items-center gap-1 text-xs font-bold",
+          showEmail && "ml-1",
           tone === "light" ? "text-brand-gold-dark" : "text-brand-gold-light",
         )}
       >
