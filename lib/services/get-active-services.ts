@@ -16,7 +16,7 @@ export async function getActiveServices(): Promise<Service[]> {
   const { data, error } = await supabase
     .from("services")
     .select(
-      "id, slug, name, description, price_cents, revisions_included, is_active, sort_order",
+      "id, slug, name, description, price_cents, revisions_included, is_active, sort_order, created_at",
     )
     .eq("is_active", true)
     .order("sort_order", { ascending: true })

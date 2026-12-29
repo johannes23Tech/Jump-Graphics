@@ -8,6 +8,7 @@ export type ButtonVariant =
   | "outline"
   | "ghost"
   | "gold"
+  | "lime"
   | "danger";
 
 export type ButtonSize = "sm" | "md" | "lg";
@@ -23,6 +24,7 @@ const variantClasses: Record<ButtonVariant, string> = {
     "border border-brand-black bg-transparent text-brand-black hover:bg-brand-black hover:text-white",
   ghost: "bg-transparent text-brand-black hover:bg-brand-muted",
   gold: "bg-brand-gold font-bold text-brand-black shadow-sm hover:bg-brand-gold-light hover:shadow-md",
+  lime: "bg-[#8CE043] font-bold text-[#111827] shadow-sm hover:bg-[#7BCE36] hover:shadow-md",
   danger: "bg-red-700 text-white hover:bg-red-800",
 };
 

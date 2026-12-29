@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <meta name="supported-color-schemes" content="light" />
+    <title>Verify your email — JUMP GRAPHICS</title>
+  </head>
+  <body style="margin:0;padding:0;background-color:#FAF8F3;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#141414;">
+    <div style="display:none;max-height:0;overflow:hidden;opacity:0;color:transparent;">
+      Your JUMP GRAPHICS verification code is {{ .Token }}. It expires soon.
+    </div>
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#FAF8F3;margin:0;padding:0;">
+      <tr>
+        <td align="center" style="padding:28px 12px;">
+          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:600px;background-color:#FFFFFF;border:1px solid #E5E7EB;border-radius:20px;overflow:hidden;box-shadow:0 18px 45px -30px rgba(20,20,20,0.35);">
+            <!-- Header -->
+            <tr>
+              <td style="background-color:#141414;padding:26px 32px;">
+                <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+                  <tr>
+                    <td align="left" valign="middle">
+                      <img src="https://jump-graphics.vercel.app/brand/logo.png" width="44" height="44" alt="JUMP GRAPHICS" style="display:inline-block;vertical-align:middle;border-radius:10px;background-color:#FFFFFF;border:0;" />
+                      <span style="display:inline-block;vertical-align:middle;margin-left:12px;font-size:16px;line-height:20px;font-weight:800;letter-spacing:0.06em;color:#FFFFFF;">JUMP GRAPHICS</span>
+                    </td>
+                    <td align="right" valign="middle" style="font-size:10px;line-height:14px;font-weight:700;letter-spacing:0.16em;text-transform:uppercase;color:#D4A922;">
+                      Where ideas become impact.
+                    </td>
+                  </tr>
+                </table>
+              </td>
+            </tr>
+            <tr>
+              <td style="height:3px;line-height:3px;font-size:0;background-color:#C49A1A;">&nbsp;</td>
+            </tr>
+
+            <!-- Body -->
+            <tr>
+              <td style="padding:34px 32px 12px 32px;">
+                <p style="margin:0 0 8px 0;font-size:11px;line-height:16px;font-weight:800;letter-spacing:0.18em;text-transform:uppercase;color:#7A6112;">
+                  Confirm your email
+                </p>
+                <h1 style="margin:0;font-size:28px;line-height:34px;font-weight:800;letter-spacing:-0.02em;color:#141414;">
+                  Welcome to JUMP GRAPHICS.
+                </h1>
+                <p style="margin:14px 0 0 0;font-size:15px;line-height:24px;color:#4B5563;">
+                  You&rsquo;re one step away from your client portal. Enter this
+                  6-digit verification code to confirm your email address and
+                  activate your account.
+                </p>
+              </td>
+            </tr>
+
+            <!-- OTP -->
+            <tr>
+              <td align="center" style="padding:22px 32px 8px 32px;">
+                <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:420px;background-color:#FDF8F2;border:1px dashed #C49A1A;border-radius:16px;">
+                  <tr>
+                    <td align="center" style="padding:20px 16px;">
+                      <p style="margin:0 0 8px 0;font-size:11px;line-height:16px;font-weight:700;letter-spacing:0.16em;text-transform:uppercase;color:#7A6112;">
+                        Your verification code
+                      </p>
+                      <p style="margin:0;font-family:'Courier New',Courier,monospace;font-size:38px;line-height:46px;font-weight:800;letter-spacing:10px;color:#141414;">
+                        {{ .Token }}
+                      </p>
+                    </td>
+                  </tr>
+                </table>
+              </td>
+            </tr>
+
+            <!-- Button -->
+            <tr>
+              <td align="center" style="padding:14px 32px 6px 32px;">
+                <table role="presentation" cellpadding="0" cellspacing="0" border="0">
+                  <tr>
+                    <td align="center" bgcolor="#8CE043" style="border-radius:9999px;">
+                      <a href="{{ .ConfirmationURL }}" target="_blank" rel="noopener" style="display:inline-block;padding:14px 28px;font-size:14px;line-height:20px;font-weight:800;color:#111827;text-decoration:none;border-radius:9999px;">
+                        Verify email address
+                      </a>
+                    </td>
+                  </tr>
+                </table>
+              </td>
+            </tr>
+
+            <tr>
+              <td style="padding:18px 32px 0 32px;">
+                <p style="margin:0;font-size:12px;line-height:19px;color:#6B7280;">
+                  Prefer the button? It confirms your email in one click. The
+                  6-digit code above works too — enter it on our
+                  <a href="{{ .SiteURL }}/verify-email" target="_blank" rel="noopener" style="color:#7A6112;font-weight:700;text-decoration:underline;">email verification page</a>.
+                  For your security, this code expires soon and can only be
+                  used once.
+                </p>
+              </td>
+            </tr>
+
+            <tr>
+              <td style="padding:20px 32px 0 32px;">
+                <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#FAF8F3;border:1px solid #E5E7EB;border-radius:14px;">
+                  <tr>
+                    <td style="padding:14px 16px;font-size:12px;line-height:19px;color:#4B5563;">
+                      <strong style="color:#141414;">Didn&rsquo;t create this account?</strong>
+                      You can safely ignore this email — no account changes will
+                      happen until the code is entered or the button is clicked.
+                    </td>
+                  </tr>
+                </table>
+              </td>
+            </tr>
+
+            <tr>
+              <td style="padding:26px 32px 0 32px;">
+                <p style="margin:0;font-size:15px;line-height:24px;color:#4B5563;">
+                  Ready when you are,<br />
+                  <strong style="color:#141414;">The JUMP GRAPHICS team</strong>
+                </p>
+              </td>
+            </tr>
+
+            <!-- Footer -->
+            <tr>
+              <td style="padding:26px 32px 28px 32px;">
+                <div style="height:1px;line-height:1px;font-size:0;background-color:#E5E7EB;margin-bottom:18px;">&nbsp;</div>
+                <p style="margin:0;font-size:11px;line-height:18px;color:#6B7280;">
+                  JUMP GRAPHICS &middot; Professional graphic design for
+                  individuals, churches, businesses and organisations.
+                </p>
+                <p style="margin:6px 0 0 0;font-size:11px;line-height:18px;color:#6B7280;">
+                  Need help? Reply to this email or contact us at
+                  <a href="mailto:jumpstudio11@gmail.com" style="color:#7A6112;font-weight:700;text-decoration:underline;">jumpstudio11@gmail.com</a>.
+                </p>
+                <p style="margin:10px 0 0 0;font-size:10px;line-height:16px;color:#9CA3AF;">
+                  &copy; 2026 JUMP GRAPHICS. All rights reserved.
+                </p>
+              </td>
+            </tr>
+          </table>
+        </td>
+      </tr>
+    </table>
+  </body>
+</html>

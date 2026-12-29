@@ -52,22 +52,22 @@ export function CopyEmailButton({
     };
 
     try {
-      let copied = false;
+      let copiedOk = false;
 
       if (navigator.clipboard?.writeText) {
         try {
           await navigator.clipboard.writeText(email);
-          copied = true;
+          copiedOk = true;
         } catch {
-          copied = false;
+          copiedOk = false;
         }
       }
 
-      if (!copied) {
-        copied = copyWithSelection();
+      if (!copiedOk) {
+        copiedOk = copyWithSelection();
       }
 
-      setCopied(copied);
+      setCopied(copiedOk);
       if (timeoutRef.current) window.clearTimeout(timeoutRef.current);
       timeoutRef.current = window.setTimeout(() => setCopied(false), 2200);
     } catch {
@@ -82,10 +82,10 @@ export function CopyEmailButton({
       title="Copy email address"
       aria-label={`Copy email address ${email}`}
       className={cn(
-        "group inline-flex max-w-full flex-wrap items-center gap-x-2 gap-y-1 rounded-lg border px-3.5 py-2.5 text-sm font-medium transition-[border-color,background-color,transform] duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold-dark focus-visible:ring-offset-2 active:scale-[0.98]",
+        "group inline-flex max-w-full min-w-0 flex-wrap items-center gap-x-2 gap-y-1 rounded-full border px-3.5 py-2 text-xs font-medium transition-[border-color,background-color,transform,box-shadow] duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold-dark focus-visible:ring-offset-2 active:scale-[0.98] sm:text-sm",
         tone === "light"
           ? "border-neutral-300 bg-white text-brand-black hover:border-brand-gold focus-visible:ring-offset-white"
-          : "border-white/20 bg-white/5 text-white hover:border-brand-gold-light focus-visible:ring-offset-brand-black",
+          : "border-white/20 bg-white/5 text-white hover:border-brand-gold-light hover:bg-white/10 focus-visible:ring-offset-brand-black",
         className,
       )}
     >
@@ -100,15 +100,18 @@ export function CopyEmailButton({
           aria-hidden="true"
         />
         {showEmail ? (
-          <span className="whitespace-nowrap">{email}</span>
+          <span className="min-w-0 break-all text-left leading-snug">
+            {email}
+          </span>
         ) : null}
       </span>
       <span
         className={cn(
-          "inline-flex shrink-0 items-center gap-1 text-xs font-bold",
-          showEmail && "ml-1",
+          "inline-flex shrink-0 items-center gap-1 text-[11px] font-bold",
+          showEmail && "ml-0.5",
           tone === "light" ? "text-brand-gold-dark" : "text-brand-gold-light",
         )}
+        aria-live="polite"
       >
         {copied ? (
           <>
@@ -122,7 +125,7 @@ export function CopyEmailButton({
           </>
         )}
       </span>
-      <span className="sr-only" aria-live="polite">
+      <span className="sr-only">
         {copied ? "Email address copied to clipboard" : ""}
       </span>
     </button>

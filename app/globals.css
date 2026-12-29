@@ -49,6 +49,15 @@ body {
   .text-pretty {
     text-wrap: pretty;
   }
+
+  .no-scrollbar {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
 }
 
 /* ---------- Decorative backgrounds ---------- */
@@ -281,6 +290,29 @@ body {
   animation: float-soft 7s ease-in-out infinite;
 }
 
+@keyframes field-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.field-reveal {
+  animation: field-reveal 260ms var(--ease-editorial) both;
+}
+
+.orb-magenta {
+  background: radial-gradient(
+    circle at 50% 50%,
+    rgba(192, 38, 211, 0.16),
+    rgba(192, 38, 211, 0) 68%
+  );
+}
+
 .reveal-pending {
   opacity: 0;
   transform: translateY(10px);
@@ -361,7 +393,8 @@ body {
 
   .hero-animate,
   .hero-float,
-  .ambient-orb {
+  .ambient-orb,
+  .field-reveal {
     animation: none !important;
   }
 

@@ -11,8 +11,9 @@ export const footerLinks = {
     { label: "Rate Card", href: "/rate-card" },
   ],
   company: [
+    { label: "Home", href: "/" },
     { label: "Contact", href: "/contact" },
-    { label: "Client portal", href: "/login?next=%2Faccount" },
+    { label: "My account", href: "/account" },
   ],
   // Placeholder legal pages until final policy text is supplied.
   legal: [

@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useActionState } from "react";
+import { useRouter } from "next/navigation";
+import { useActionState, useEffect, useState } from "react";
 
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
@@ -11,11 +12,20 @@ import { initialAuthFormState } from "@/lib/auth/action-state";
 import { signUpWithPassword } from "@/lib/auth/actions";
 
 export function RegisterForm() {
+  const router = useRouter();
+  const [email, setEmail] = useState("");
   const [state, formAction, isPending] = useActionState(
     signUpWithPassword,
     initialAuthFormState,
   );
   const hasError = state.status === "error";
+  const verifyHref = `/verify-email?email=${encodeURIComponent(email)}&sent=1`;
+
+  useEffect(() => {
+    if (state.status === "success" && state.message) {
+      router.push(verifyHref);
+    }
+  }, [state, verifyHref, router]);
 
   return (
     <form action={formAction} className="space-y-5">
@@ -27,7 +37,15 @@ export function RegisterForm() {
 
       {state.status === "success" && state.message ? (
         <Alert variant="success">
-          <AlertDescription>{state.message}</AlertDescription>
+          <AlertDescription>
+            {state.message}{" "}
+            <Link
+              href={verifyHref}
+              className="font-bold underline underline-offset-2"
+            >
+              Enter verification code
+            </Link>
+          </AlertDescription>
         </Alert>
       ) : null}
 
@@ -43,6 +61,7 @@ export function RegisterForm() {
           maxLength={100}
           aria-invalid={hasError || undefined}
           placeholder="Your full name"
+          className="rounded-full px-4"
         />
       </div>
 
@@ -54,8 +73,11 @@ export function RegisterForm() {
           type="email"
           autoComplete="email"
           required
+          value={email}
+          onChange={(event) => setEmail(event.target.value)}
           aria-invalid={hasError || undefined}
           placeholder="you@example.com"
+          className="rounded-full px-4"
         />
       </div>
 
@@ -72,9 +94,11 @@ export function RegisterForm() {
           aria-invalid={hasError || undefined}
           aria-describedby="password-hint"
           placeholder="At least 8 characters"
+          className="rounded-full px-4"
         />
         <p id="password-hint" className="text-xs leading-relaxed text-neutral-600">
-          Use at least 8 characters.
+          Use at least 8 characters. We&apos;ll email you a 6-digit code to
+          verify your address.
         </p>
       </div>
 
@@ -90,14 +114,15 @@ export function RegisterForm() {
           maxLength={72}
           aria-invalid={hasError || undefined}
           placeholder="Repeat your password"
+          className="rounded-full px-4"
         />
       </div>
 
       <Button
         type="submit"
-        variant="gold"
+        variant="lime"
         size="md"
-        className="w-full"
+        className="w-full rounded-full"
         disabled={isPending}
         aria-busy={isPending}
       >
@@ -108,7 +133,7 @@ export function RegisterForm() {
         Already have an account?{" "}
         <Link
           href="/login"
-          className="font-semibold text-brand-black underline decoration-brand-gold underline-offset-4 transition-colors hover:text-brand-gold-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold-dark focus-visible:ring-offset-2 rounded-sm"
+          className="rounded-sm font-semibold text-brand-black underline decoration-brand-gold underline-offset-4 transition-colors hover:text-brand-gold-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold-dark focus-visible:ring-offset-2"
         >
           Sign in
         </Link>

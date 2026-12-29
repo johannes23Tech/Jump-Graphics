@@ -1,0 +1,18 @@
+JUMP GRAPHICS — Confirm your email
+WHERE IDEAS BECOME IMPACT.
+
+Welcome to JUMP GRAPHICS. You're one step away from your client portal.
+
+Your 6-digit verification code is:
+
+{{ .Token }}
+
+Enter it at {{ .SiteURL }}/verify-email, or confirm in one click:
+{{ .ConfirmationURL }}
+
+For your security, this code expires soon and can only be used once.
+If you didn't create this account, you can safely ignore this email.
+
+Need help? Reply to this email or contact jumpstudio11@gmail.com.
+
+© 2026 JUMP GRAPHICS. All rights reserved.

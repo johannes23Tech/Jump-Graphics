@@ -26,8 +26,18 @@ export function LoginForm() {
       {confirmationError && state.status === "idle" ? (
         <Alert variant="danger">
           <AlertDescription>
-            That confirmation link is invalid or has expired. Try signing in, or
-            register again if you still need to confirm your email.
+            That confirmation link is invalid or has expired.{" "}
+            <Link
+              href={
+                next
+                  ? `/verify-email?next=${encodeURIComponent(next)}`
+                  : "/verify-email"
+              }
+              className="font-bold underline underline-offset-2"
+            >
+              Enter your 6-digit code
+            </Link>{" "}
+            to verify your email, or sign in below if you are already verified.
           </AlertDescription>
         </Alert>
       ) : null}
@@ -50,6 +60,7 @@ export function LoginForm() {
           required
           aria-invalid={hasError || undefined}
           placeholder="you@example.com"
+          className="rounded-full px-4"
         />
       </div>
 
@@ -63,29 +74,41 @@ export function LoginForm() {
           required
           aria-invalid={hasError || undefined}
           placeholder="Enter your password"
+          className="rounded-full px-4"
         />
       </div>
 
       <Button
         type="submit"
-        variant="gold"
+        variant="lime"
         size="md"
-        className="w-full"
+        className="w-full rounded-full"
         disabled={isPending}
         aria-busy={isPending}
       >
         {isPending ? "Signing in…" : "Sign in"}
       </Button>
 
-      <p className="border-t border-neutral-100 pt-5 text-sm text-neutral-600">
-        New to the client portal?{" "}
-        <Link
-          href="/register"
-          className="font-semibold text-brand-black underline decoration-brand-gold underline-offset-4 transition-colors hover:text-brand-gold-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold-dark focus-visible:ring-offset-2 rounded-sm"
-        >
-          Create an account
-        </Link>
-      </p>
+      <div className="border-t border-neutral-100 pt-5 text-sm text-neutral-600">
+        <p>
+          New to the client portal?{" "}
+          <Link
+            href="/register"
+            className="rounded-sm font-semibold text-brand-black underline decoration-brand-gold underline-offset-4 transition-colors hover:text-brand-gold-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold-dark focus-visible:ring-offset-2"
+          >
+            Create an account
+          </Link>
+        </p>
+        <p className="mt-2">
+          Have a verification code?{" "}
+          <Link
+            href="/verify-email"
+            className="rounded-sm font-semibold text-brand-black underline decoration-brand-gold underline-offset-4 transition-colors hover:text-brand-gold-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold-dark focus-visible:ring-offset-2"
+          >
+            Verify your email
+          </Link>
+        </p>
+      </div>
     </form>
   );
 }

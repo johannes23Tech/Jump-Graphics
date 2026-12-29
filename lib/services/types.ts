@@ -7,6 +7,7 @@ export type Service = {
   revisionsIncluded: number;
   isActive: boolean;
   sortOrder: number;
+  createdAt?: string | null;
 };
 
 export type ServiceRow = {
@@ -18,6 +19,7 @@ export type ServiceRow = {
   revisions_included: number;
   is_active: boolean;
   sort_order: number;
+  created_at?: string | null;
 };
 
 export function mapServiceRow(row: ServiceRow): Service {
@@ -30,5 +32,6 @@ export function mapServiceRow(row: ServiceRow): Service {
     revisionsIncluded: row.revisions_included,
     isActive: row.is_active,
     sortOrder: row.sort_order,
+    createdAt: row.created_at ?? null,
   };
 }
