@@ -26,7 +26,7 @@ type ServicesLoadResult =
 
 export default function AdminServicesPage() {
   return (
-    <section className="mx-auto max-w-4xl px-4 py-20 sm:py-24">
+    <section className="mx-auto max-w-4xl px-4 py-14 sm:py-20">
       <Link
         href="/admin"
         className="text-sm font-medium text-neutral-600 underline decoration-brand-gold underline-offset-4 hover:text-brand-black"
@@ -53,7 +53,7 @@ export default function AdminServicesPage() {
       <div className="mt-8">
         <Suspense
           fallback={
-            <p className="text-sm text-neutral-500">Loading services…</p>
+            <p className="text-sm text-neutral-600">Loading services…</p>
           }
         >
           <ServicesContent />
@@ -152,7 +152,7 @@ async function ServicesContent() {
                     {service.isActive ? "Active" : "Inactive"}
                   </Badge>
                 </div>
-                <p className="mt-1 break-all text-xs text-neutral-500">
+                <p className="mt-1 break-all text-xs text-neutral-600">
                   /{service.slug}
                 </p>
                 <p className="mt-2 whitespace-pre-line text-sm text-neutral-700">

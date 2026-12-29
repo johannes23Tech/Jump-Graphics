@@ -63,7 +63,7 @@ export function AssignDesignerForm({
             name="designerId"
             required
             defaultValue=""
-            className="h-11 w-full rounded-md border border-neutral-300 bg-white px-3 text-sm text-brand-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold"
+            className="h-11 w-full rounded-lg border border-neutral-300 bg-white px-3.5 text-sm text-brand-black shadow-xs transition-[border-color,box-shadow] focus:border-brand-gold-dark focus:outline-none focus:ring-2 focus:ring-brand-gold/35"
           >
             <option value="" disabled>
               Select a designer
@@ -81,8 +81,9 @@ export function AssignDesignerForm({
             size="md"
             className="sm:w-auto"
             disabled={isPending}
+            aria-busy={isPending}
           >
-            {isPending ? "Assigning…" : "Assign designer"}
+            {isPending ? "Assigning designer…" : "Assign designer"}
           </Button>
         </div>
       </div>
@@ -109,11 +110,12 @@ export function UnassignDesignerButton({
 
       <Button
         type="submit"
-        variant="outline"
+        variant="danger"
         size="sm"
         disabled={isPending}
+        aria-busy={isPending}
       >
-        {isPending ? "Removing…" : "Remove"}
+        {isPending ? "Removing designer…" : "Remove designer"}
       </Button>
 
       {state.status === "error" && state.message ? (

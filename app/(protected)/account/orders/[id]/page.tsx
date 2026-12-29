@@ -62,7 +62,7 @@ export default function OrderDetailPage({
   searchParams: Promise<{ created?: string; payment?: string }>;
 }) {
   return (
-    <section className="mx-auto max-w-4xl px-4 py-20 sm:py-24">
+    <section className="mx-auto max-w-4xl px-4 py-14 sm:py-20">
       <Link
         href="/account/orders"
         className="text-sm font-medium text-neutral-600 underline decoration-brand-gold underline-offset-4 hover:text-brand-black"
@@ -73,7 +73,7 @@ export default function OrderDetailPage({
       <div className="mt-8">
         <Suspense
           fallback={
-            <p className="text-sm text-neutral-500">Loading your order…</p>
+            <p className="text-sm text-neutral-600">Loading your order…</p>
           }
         >
           <OrderDetailContent params={params} searchParams={searchParams} />
@@ -342,37 +342,37 @@ async function OrderDetailContent({
         <CardContent className="space-y-6">
           <dl className="grid gap-5 text-sm sm:grid-cols-2">
             <div>
-              <dt className="font-medium text-neutral-500">Service</dt>
+              <dt className="font-medium text-neutral-600">Service</dt>
               <dd className="mt-1 text-base text-brand-black">
                 {order.serviceName}
               </dd>
             </div>
             <div>
-              <dt className="font-medium text-neutral-500">Quantity</dt>
+              <dt className="font-medium text-neutral-600">Quantity</dt>
               <dd className="mt-1 text-base text-brand-black">
                 {order.quantity}
               </dd>
             </div>
             <div>
-              <dt className="font-medium text-neutral-500">Unit price</dt>
+              <dt className="font-medium text-neutral-600">Unit price</dt>
               <dd className="mt-1 text-base text-brand-black">
                 {formatZar(order.unitPriceCents)}
               </dd>
             </div>
             <div>
-              <dt className="font-medium text-neutral-500">Total</dt>
+              <dt className="font-medium text-neutral-600">Total</dt>
               <dd className="mt-1 text-base font-bold text-brand-black">
                 {formatZar(order.totalCents)}
               </dd>
             </div>
             <div>
-              <dt className="font-medium text-neutral-500">Revisions</dt>
+              <dt className="font-medium text-neutral-600">Revisions</dt>
               <dd className="mt-1 text-base text-brand-black">
                 {formatRevisions(order.revisionsIncluded)}
               </dd>
             </div>
             <div>
-              <dt className="font-medium text-neutral-500">
+              <dt className="font-medium text-neutral-600">
                 Requested deadline
               </dt>
               <dd className="mt-1 text-base text-brand-black">
@@ -382,7 +382,7 @@ async function OrderDetailContent({
           </dl>
 
           <div>
-            <h3 className="text-sm font-medium text-neutral-500">
+            <h3 className="text-sm font-medium text-neutral-600">
               Project brief
             </h3>
             <p className="mt-2 whitespace-pre-wrap break-words text-sm text-neutral-700">
@@ -436,11 +436,11 @@ async function OrderDetailContent({
                       <span className="font-semibold text-brand-black">
                         {deliverable.fileName}
                       </span>
-                      <span className="text-xs text-neutral-500">
+                      <span className="text-xs text-neutral-600">
                         {formatFileSize(deliverable.fileSize)}
                       </span>
                     </div>
-                    <p className="mt-1 text-xs text-neutral-500">
+                    <p className="mt-1 text-xs text-neutral-600">
                       Uploaded {formatDateTime(deliverable.createdAt)}
                     </p>
                     {deliverable.note ? (
@@ -469,7 +469,7 @@ async function OrderDetailContent({
               <h3 className="text-lg font-bold text-brand-black">
                 Revision rounds
               </h3>
-              <span className="text-xs text-neutral-500">
+              <span className="text-xs text-neutral-600">
                 {revisions.length} of {order.revisionsIncluded} used ·{" "}
                 {remainingRounds} remaining
               </span>
@@ -502,7 +502,7 @@ async function OrderDetailContent({
                       {revision.message}
                     </p>
                     {revision.resolvedAt ? (
-                      <p className="mt-2 text-xs text-neutral-500">
+                      <p className="mt-2 text-xs text-neutral-600">
                         Resolved {formatDateTime(revision.resolvedAt)}
                       </p>
                     ) : null}
@@ -602,7 +602,7 @@ async function OrderDetailContent({
                     <dl className="grid gap-3 rounded-md border border-neutral-200 bg-brand-surface p-4 text-sm sm:grid-cols-2">
                       {eftDetails.bankName ? (
                         <div>
-                          <dt className="font-medium text-neutral-500">Bank</dt>
+                          <dt className="font-medium text-neutral-600">Bank</dt>
                           <dd className="mt-0.5 text-brand-black">
                             {eftDetails.bankName}
                           </dd>
@@ -610,7 +610,7 @@ async function OrderDetailContent({
                       ) : null}
                       {eftDetails.accountName ? (
                         <div>
-                          <dt className="font-medium text-neutral-500">
+                          <dt className="font-medium text-neutral-600">
                             Account name
                           </dt>
                           <dd className="mt-0.5 text-brand-black">
@@ -620,7 +620,7 @@ async function OrderDetailContent({
                       ) : null}
                       {eftDetails.accountNumber ? (
                         <div>
-                          <dt className="font-medium text-neutral-500">
+                          <dt className="font-medium text-neutral-600">
                             Account number
                           </dt>
                           <dd className="mt-0.5 text-brand-black">
@@ -630,7 +630,7 @@ async function OrderDetailContent({
                       ) : null}
                       {eftDetails.branchCode ? (
                         <div>
-                          <dt className="font-medium text-neutral-500">
+                          <dt className="font-medium text-neutral-600">
                             Branch code
                           </dt>
                           <dd className="mt-0.5 text-brand-black">
@@ -702,7 +702,7 @@ async function OrderDetailContent({
                       </p>
                     ) : null}
                     {payment.reviewedAt ? (
-                      <p className="mt-1 text-xs text-neutral-500">
+                      <p className="mt-1 text-xs text-neutral-600">
                         Reviewed {formatDateTime(payment.reviewedAt)}
                       </p>
                     ) : null}

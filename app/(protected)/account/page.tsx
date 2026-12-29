@@ -8,6 +8,7 @@ import {
   CardContent,
   CardHeader,
 } from "@/components/ui/card";
+import { Skeleton } from "@/components/ui/skeleton";
 import { signOut } from "@/lib/auth/actions";
 import { requireUser } from "@/lib/auth/require-user";
 import { createClient } from "@/lib/supabase/server";
@@ -18,14 +19,34 @@ export const metadata: Metadata = {
 
 export default function AccountPage() {
   return (
-    <section className="mx-auto max-w-3xl px-4 py-20 sm:py-24">
-      <h1 className="text-4xl font-black tracking-tight text-brand-black">
+    <section className="mx-auto max-w-3xl px-4 py-14 sm:py-20">
+      <p className="text-xs font-bold uppercase tracking-[0.22em] text-brand-gold-dark">
+        Client portal
+      </p>
+      <h1 className="mt-3 text-4xl font-black tracking-tight text-brand-black sm:text-5xl">
         Your account
       </h1>
+      <p className="mt-3 max-w-xl text-base leading-relaxed text-neutral-600">
+        View your details and jump straight to your design orders.
+      </p>
       <div className="mt-8">
         <Suspense
           fallback={
-            <p className="text-sm text-neutral-500">Loading your account…</p>
+            <div
+              className="rounded-xl border border-neutral-200 bg-white p-6 shadow-sm"
+              aria-busy="true"
+              aria-label="Loading your account"
+            >
+              <Skeleton className="h-6 w-28" />
+              <Skeleton className="mt-2 h-4 w-56" />
+              <Skeleton className="mt-6 h-4 w-16" />
+              <Skeleton className="mt-2 h-5 w-44" />
+              <div className="mt-6 flex flex-wrap gap-3">
+                <Skeleton className="h-11 w-28" />
+                <Skeleton className="h-11 w-36" />
+                <Skeleton className="h-11 w-28" />
+              </div>
+            </div>
           }
         >
           <AccountContent />
@@ -86,22 +107,22 @@ async function AccountContent() {
         <dl className="space-y-4 text-sm">
           {fullName ? (
             <div>
-              <dt className="font-medium text-neutral-500">Name</dt>
+              <dt className="font-medium text-neutral-600">Name</dt>
               <dd className="mt-1 text-base text-brand-black">{fullName}</dd>
             </div>
           ) : null}
           <div>
-            <dt className="font-medium text-neutral-500">Email</dt>
+            <dt className="font-medium text-neutral-600">Email</dt>
             <dd className="mt-1 text-base text-brand-black">{email}</dd>
           </div>
         </dl>
 
         <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
           <Link href="/account/orders" className={buttonClasses("gold", "md")}>
-            My orders
+            View my orders
           </Link>
           <Link href="/services" className={buttonClasses("outline", "md")}>
-            Order a design
+            Start a new order
           </Link>
           {isDesigner ? (
             <Link href="/designer" className={buttonClasses("outline", "md")}>
@@ -110,17 +131,19 @@ async function AccountContent() {
           ) : null}
           {isStaff ? (
             <Link href="/admin" className={buttonClasses("outline", "md")}>
-              Admin
+              Open admin dashboard
             </Link>
           ) : null}
-          <Link
-            href="/"
-            className={buttonClasses("ghost", "md")}
-          >
+          <Link href="/" className={buttonClasses("ghost", "md")}>
             Back to home
           </Link>
           <form action={signOut}>
-            <Button type="submit" variant="primary" size="md" className="w-full sm:w-auto">
+            <Button
+              type="submit"
+              variant="primary"
+              size="md"
+              className="w-full sm:w-auto"
+            >
               Sign out
             </Button>
           </form>

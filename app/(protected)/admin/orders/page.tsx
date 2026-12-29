@@ -36,7 +36,7 @@ type OrdersLoadResult =
 
 export default function AdminOrdersPage() {
   return (
-    <section className="mx-auto max-w-5xl px-4 py-20 sm:py-24">
+    <section className="mx-auto max-w-5xl px-4 py-14 sm:py-20">
       <Link
         href="/admin"
         className="text-sm font-medium text-neutral-600 underline decoration-brand-gold underline-offset-4 hover:text-brand-black"
@@ -53,7 +53,7 @@ export default function AdminOrdersPage() {
       <div className="mt-8">
         <Suspense
           fallback={
-            <p className="text-sm text-neutral-500">Loading orders…</p>
+            <p className="text-sm text-neutral-600">Loading orders…</p>
           }
         >
           <OrdersContent />
@@ -195,7 +195,7 @@ async function OrdersContent() {
                   {order.customerName ?? "Customer"}
                   {order.customerEmail ? ` (${order.customerEmail})` : ""}
                 </p>
-                <p className="mt-1 text-xs text-neutral-500">
+                <p className="mt-1 text-xs text-neutral-600">
                   Placed {formatDate(order.createdAt)}
                 </p>
               </div>

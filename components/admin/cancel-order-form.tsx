@@ -29,8 +29,14 @@ export function CancelOrderForm({ orderId }: { orderId: string }) {
         </Alert>
       ) : null}
 
-      <Button type="submit" variant="outline" size="sm" disabled={isPending}>
-        {isPending ? "Cancelling…" : "Cancel order"}
+      <Button
+        type="submit"
+        variant="danger"
+        size="sm"
+        disabled={isPending}
+        aria-busy={isPending}
+      >
+        {isPending ? "Cancelling order…" : "Cancel order"}
       </Button>
     </form>
   );

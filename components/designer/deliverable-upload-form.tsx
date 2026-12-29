@@ -36,7 +36,7 @@ export function DeliverableUploadForm({ orderId }: { orderId: string }) {
           accept={ORDER_DELIVERABLE_ACCEPT}
           required
         />
-        <p className="text-xs text-neutral-500">
+        <p className="text-xs text-neutral-600">
           PDF, PNG, JPG, WEBP or ZIP up to 10 MB.
         </p>
       </div>
@@ -54,8 +54,14 @@ export function DeliverableUploadForm({ orderId }: { orderId: string }) {
         />
       </div>
 
-      <Button type="submit" variant="gold" size="md" disabled={isPending}>
-        {isPending ? "Uploading…" : "Upload deliverable"}
+      <Button
+        type="submit"
+        variant="gold"
+        size="md"
+        disabled={isPending}
+        aria-busy={isPending}
+      >
+        {isPending ? "Uploading file…" : "Upload deliverable"}
       </Button>
     </form>
   );

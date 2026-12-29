@@ -74,13 +74,19 @@ export function PaymentDetailsForm({ details }: { details: EftDetails }) {
         </div>
       </div>
 
-      <p className="text-xs text-neutral-500">
+      <p className="text-xs text-neutral-600">
         These details are shown only to signed-in customers on unpaid orders.
         Leave fields blank until they are ready to share.
       </p>
 
-      <Button type="submit" variant="gold" size="md" disabled={isPending}>
-        {isPending ? "Saving…" : "Save payment details"}
+      <Button
+        type="submit"
+        variant="gold"
+        size="md"
+        disabled={isPending}
+        aria-busy={isPending}
+      >
+        {isPending ? "Saving payment details…" : "Save payment details"}
       </Button>
     </form>
   );

@@ -60,7 +60,7 @@ export function ServiceForm({ service }: { service?: Service }) {
             defaultValue={service?.slug ?? ""}
             required
           />
-          <p className="text-xs text-neutral-500">
+          <p className="text-xs text-neutral-600">
             Lowercase letters, numbers and single hyphens. Must be unique.
           </p>
         </div>
@@ -130,25 +130,33 @@ export function ServiceForm({ service }: { service?: Service }) {
         />
         <div>
           <Label htmlFor="isActive">Active</Label>
-          <p className="text-xs text-neutral-500">
+          <p className="text-xs text-neutral-600">
             Active services appear on the public services page and rate card.
           </p>
         </div>
       </div>
 
       <div className="flex flex-col gap-3 sm:flex-row">
-        <Button type="submit" variant="gold" size="md" disabled={isPending}>
+        <Button
+          type="submit"
+          variant="gold"
+          size="md"
+          disabled={isPending}
+          aria-busy={isPending}
+        >
           {isPending
-            ? "Saving…"
+            ? service
+              ? "Saving service changes…"
+              : "Creating service…"
             : service
-              ? "Save changes"
+              ? "Save service changes"
               : "Create service"}
         </Button>
         <Link
           href="/admin/services"
           className={buttonClasses("outline", "md")}
         >
-          Cancel
+          Back to services
         </Link>
       </div>
     </form>

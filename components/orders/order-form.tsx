@@ -65,8 +65,13 @@ export function OrderForm({ service }: { service: Service }) {
 
         <div className="space-y-2">
           <Label htmlFor="deadline">Requested deadline (optional)</Label>
-          <Input id="deadline" name="deadline" type="date" />
-          <p className="text-xs text-neutral-500">
+          <Input
+            id="deadline"
+            name="deadline"
+            type="date"
+            aria-describedby="deadline-hint"
+          />
+          <p id="deadline-hint" className="text-xs text-neutral-600">
             We will confirm the timeline with you after payment.
           </p>
         </div>
@@ -86,11 +91,17 @@ export function OrderForm({ service }: { service: Service }) {
       </div>
 
       <div className="flex flex-col gap-3 sm:flex-row">
-        <Button type="submit" variant="gold" size="md" disabled={isPending}>
+        <Button
+          type="submit"
+          variant="gold"
+          size="md"
+          disabled={isPending}
+          aria-busy={isPending}
+        >
           {isPending ? "Creating order…" : "Create order"}
         </Button>
         <Link href="/services" className={buttonClasses("outline", "md")}>
-          Cancel
+          Back to services
         </Link>
       </div>
     </form>

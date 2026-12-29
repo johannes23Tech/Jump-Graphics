@@ -106,8 +106,14 @@ export function BusinessSettingsForm({
         </div>
       </div>
 
-      <Button type="submit" variant="gold" size="md" disabled={isPending}>
-        {isPending ? "Saving…" : "Save settings"}
+      <Button
+        type="submit"
+        variant="gold"
+        size="md"
+        disabled={isPending}
+        aria-busy={isPending}
+      >
+        {isPending ? "Saving business settings…" : "Save business settings"}
       </Button>
     </form>
   );

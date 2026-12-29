@@ -7,25 +7,27 @@ export type ButtonVariant =
   | "secondary"
   | "outline"
   | "ghost"
-  | "gold";
+  | "gold"
+  | "danger";
 
 export type ButtonSize = "sm" | "md" | "lg";
 
 const baseClasses =
-  "inline-flex items-center justify-center gap-2 rounded-md font-medium tracking-wide transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold focus-visible:ring-offset-2 disabled:opacity-50 disabled:pointer-events-none";
+  "inline-flex items-center justify-center gap-2 rounded-lg font-medium tracking-wide transition-[background-color,color,border-color,transform,box-shadow] duration-200 ease-out active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold-dark focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50";
 
 const variantClasses: Record<ButtonVariant, string> = {
   primary: "bg-brand-black text-white hover:bg-brand-ink",
   secondary:
-    "bg-white text-brand-black border border-brand-black hover:bg-brand-muted",
+    "border border-brand-black bg-white text-brand-black hover:bg-brand-muted",
   outline:
-    "bg-transparent text-brand-black border border-brand-black hover:bg-brand-black hover:text-white",
+    "border border-brand-black bg-transparent text-brand-black hover:bg-brand-black hover:text-white",
   ghost: "bg-transparent text-brand-black hover:bg-brand-muted",
-  gold: "bg-brand-gold text-brand-black hover:bg-brand-gold-light font-bold",
+  gold: "bg-brand-gold font-bold text-brand-black shadow-sm hover:bg-brand-gold-light hover:shadow-md",
+  danger: "bg-red-700 text-white hover:bg-red-800",
 };
 
 const sizeClasses: Record<ButtonSize, string> = {
-  sm: "h-9 px-3 text-sm",
+  sm: "h-10 px-4 text-sm",
   md: "h-11 px-5 text-sm",
   lg: "h-13 px-7 text-base",
 };
@@ -33,8 +35,9 @@ const sizeClasses: Record<ButtonSize, string> = {
 export function buttonClasses(
   variant: ButtonVariant = "primary",
   size: ButtonSize = "md",
+  className?: string,
 ): string {
-  return cn(baseClasses, variantClasses[variant], sizeClasses[size]);
+  return cn(baseClasses, variantClasses[variant], sizeClasses[size], className);
 }
 
 export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {

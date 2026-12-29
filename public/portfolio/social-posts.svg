@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="1200" viewBox="0 0 900 1200">
+  <rect width="900" height="1200" fill="#f2efe7"/>
+  <text x="70" y="80" fill="#7a6112" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" letter-spacing="5">SAMPLE CONCEPT · SOCIAL MEDIA POSTS</text>
+  <g>
+    <rect x="70" y="130" width="370" height="440" rx="18" fill="#faf8f3" stroke="#e2dcd0" stroke-width="2"/>
+    <rect x="100" y="160" width="310" height="380" rx="8" fill="#141414"/>
+    <circle cx="255" cy="300" r="86" fill="none" stroke="#c49a1a" stroke-width="10"/>
+    <path d="M210 300h90M255 255v90" stroke="#c49a1a" stroke-width="10" stroke-linecap="round"/>
+    <text x="255" y="470" text-anchor="middle" fill="#faf8f3" font-family="Arial, Helvetica, sans-serif" font-size="42" font-weight="900" letter-spacing="-1">BREW</text>
+    <text x="255" y="502" text-anchor="middle" fill="#c49a1a" font-family="Arial, Helvetica, sans-serif" font-size="16" letter-spacing="4">SLOW MORNINGS</text>
+  </g>
+  <g>
+    <rect x="470" y="180" width="360" height="440" rx="18" fill="#faf8f3" stroke="#e2dcd0" stroke-width="2"/>
+    <rect x="498" y="210" width="304" height="380" rx="8" fill="#c49a1a"/>
+    <text x="650" y="350" text-anchor="middle" fill="#141414" font-family="Arial, Helvetica, sans-serif" font-size="48" font-weight="900" letter-spacing="-1">SLOW</text>
+    <text x="650" y="408" text-anchor="middle" fill="#141414" font-family="Arial, Helvetica, sans-serif" font-size="48" font-weight="900" letter-spacing="-1">MORNINGS</text>
+    <path d="M588 470h100v68a40 40 0 0 1-40 40h-20a40 40 0 0 1-40-40z" fill="#141414"/>
+    <path d="M688 488h20a26 26 0 0 1 0 52h-20" fill="none" stroke="#141414" stroke-width="12"/>
+    <text x="650" y="612" text-anchor="middle" fill="#141414" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700" letter-spacing="5">KOPANO COFFEE</text>
+  </g>
+  <g>
+    <rect x="240" y="690" width="420" height="430" rx="20" fill="#faf8f3" stroke="#e2dcd0" stroke-width="2"/>
+    <rect x="270" y="720" width="360" height="370" rx="8" fill="#141414"/>
+    <text x="300" y="790" fill="#c49a1a" font-family="Arial, Helvetica, sans-serif" font-size="16" letter-spacing="5">KOPANO COFFEE</text>
+    <text x="300" y="890" fill="#faf8f3" font-family="Arial, Helvetica, sans-serif" font-size="74" font-weight="900" letter-spacing="-2">MADE</text>
+    <text x="300" y="960" fill="#faf8f3" font-family="Arial, Helvetica, sans-serif" font-size="74" font-weight="900" letter-spacing="-2">SLOW.</text>
+    <rect x="300" y="1000" width="120" height="8" fill="#c49a1a"/>
+    <text x="300" y="1050" fill="#bfb9ad" font-family="Arial, Helvetica, sans-serif" font-size="16" letter-spacing="2">FRESHLY ROASTED · EVERY WEEK</text>
+  </g>
+</svg>

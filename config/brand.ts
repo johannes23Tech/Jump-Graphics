@@ -1,6 +1,5 @@
 export const brand = {
   name: "JUMP GRAPHICS",
-  parent: "JUMP STUDIO",
   slogan: "WHERE IDEAS BECOME IMPACT.",
   tagline: "Design that elevates brands.",
   description:

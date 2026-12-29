@@ -24,7 +24,7 @@ export function PaymentProofForm({
   );
 
   return (
-    <form action={formAction} className="space-y-5">
+    <form action={formAction} className="space-y-6">
       <input type="hidden" name="orderId" value={orderId} />
 
       {state.status === "error" && state.message ? (
@@ -42,9 +42,10 @@ export function PaymentProofForm({
             type="text"
             inputMode="decimal"
             defaultValue={(defaultAmountCents / 100).toFixed(2)}
+            aria-describedby="payment-amount-hint"
             required
           />
-          <p className="text-xs text-neutral-500">
+          <p id="payment-amount-hint" className="text-xs text-neutral-600">
             Order total: {formatZar(defaultAmountCents)}
           </p>
         </div>
@@ -69,16 +70,23 @@ export function PaymentProofForm({
           name="proof"
           type="file"
           accept={PAYMENT_PROOF_ACCEPT}
+          aria-describedby="payment-proof-hint"
           required
         />
-        <p className="text-xs text-neutral-500">
-          PDF, PNG or JPG up to 5 MB. Submitting proof does not mark your order
+        <p id="payment-proof-hint" className="text-xs leading-relaxed text-neutral-600">
+          PDF, PNG or JPG up to 5 MB. Uploading proof does not mark your order
           as paid — our team must verify it first.
         </p>
       </div>
 
-      <Button type="submit" variant="gold" size="md" disabled={isPending}>
-        {isPending ? "Submitting…" : "Submit proof of payment"}
+      <Button
+        type="submit"
+        variant="gold"
+        size="md"
+        disabled={isPending}
+        aria-busy={isPending}
+      >
+        {isPending ? "Uploading slip…" : "Upload proof of payment"}
       </Button>
     </form>
   );

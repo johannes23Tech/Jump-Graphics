@@ -15,6 +15,7 @@ export function RegisterForm() {
     signUpWithPassword,
     initialAuthFormState,
   );
+  const hasError = state.status === "error";
 
   return (
     <form action={formAction} className="space-y-5">
@@ -40,6 +41,7 @@ export function RegisterForm() {
           required
           minLength={2}
           maxLength={100}
+          aria-invalid={hasError || undefined}
           placeholder="Your full name"
         />
       </div>
@@ -52,6 +54,7 @@ export function RegisterForm() {
           type="email"
           autoComplete="email"
           required
+          aria-invalid={hasError || undefined}
           placeholder="you@example.com"
         />
       </div>
@@ -66,8 +69,13 @@ export function RegisterForm() {
           required
           minLength={8}
           maxLength={72}
+          aria-invalid={hasError || undefined}
+          aria-describedby="password-hint"
           placeholder="At least 8 characters"
         />
+        <p id="password-hint" className="text-xs leading-relaxed text-neutral-600">
+          Use at least 8 characters.
+        </p>
       </div>
 
       <div className="space-y-2">
@@ -80,6 +88,7 @@ export function RegisterForm() {
           required
           minLength={8}
           maxLength={72}
+          aria-invalid={hasError || undefined}
           placeholder="Repeat your password"
         />
       </div>
@@ -90,16 +99,18 @@ export function RegisterForm() {
         size="md"
         className="w-full"
         disabled={isPending}
+        aria-busy={isPending}
       >
         {isPending ? "Creating account…" : "Create account"}
       </Button>
 
-      <p className="text-center text-sm text-neutral-600">
+      <p className="border-t border-neutral-100 pt-5 text-sm text-neutral-600">
+        Already have an account?{" "}
         <Link
           href="/login"
-          className="font-medium text-brand-black underline decoration-brand-gold underline-offset-4 hover:text-brand-gold-dark"
+          className="font-semibold text-brand-black underline decoration-brand-gold underline-offset-4 transition-colors hover:text-brand-gold-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold-dark focus-visible:ring-offset-2 rounded-sm"
         >
-          Already have an account? Sign in
+          Sign in
         </Link>
       </p>
     </form>

@@ -29,8 +29,14 @@ export function MarkDeliveredForm({ orderId }: { orderId: string }) {
         </Alert>
       ) : null}
 
-      <Button type="submit" variant="primary" size="sm" disabled={isPending}>
-        {isPending ? "Marking delivered…" : "Mark as delivered"}
+      <Button
+        type="submit"
+        variant="primary"
+        size="sm"
+        disabled={isPending}
+        aria-busy={isPending}
+      >
+        {isPending ? "Marking as delivered…" : "Mark as delivered"}
       </Button>
     </form>
   );

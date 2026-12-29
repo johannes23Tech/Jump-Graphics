@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="1200" viewBox="0 0 900 1200">
+  <rect width="900" height="1200" fill="#faf8f3"/>
+  <circle cx="450" cy="400" r="330" fill="#c49a1a"/>
+  <g stroke="#faf8f3" stroke-width="14" stroke-linecap="round">
+    <path d="M450 400L450 60M450 400L690 130M450 400L790 300M450 400L750 630M450 400L150 130M450 400L60 330M450 400L110 660M450 400L300 90"/>
+  </g>
+  <circle cx="450" cy="400" r="130" fill="#141414"/>
+  <circle cx="450" cy="400" r="72" fill="#d4a922"/>
+  <text x="80" y="100" fill="#141414" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" letter-spacing="5">SAMPLE CONCEPT · EVENT FLYER</text>
+  <text x="80" y="868" fill="#141414" font-family="Arial, Helvetica, sans-serif" font-size="148" font-weight="900" letter-spacing="-3">NIGHT</text>
+  <text x="80" y="1000" fill="#c49a1a" font-family="Arial, Helvetica, sans-serif" font-size="148" font-weight="900" letter-spacing="-3">MARKET</text>
+  <rect x="80" y="1050" width="740" height="3" fill="#141414"/>
+  <text x="80" y="1104" fill="#141414" font-family="Arial, Helvetica, sans-serif" font-size="28" font-weight="700" letter-spacing="6">FRIDAY · 18:00 · JOHANNESBURG</text>
+  <rect x="0" y="1150" width="900" height="50" fill="#141414"/>
+  <path d="M0 1150h900" stroke="#c49a1a" stroke-width="6"/>
+</svg>

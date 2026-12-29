@@ -185,7 +185,7 @@ export default function DesignerOrderPage({
   searchParams: Promise<{ uploaded?: string }>;
 }) {
   return (
-    <section className="mx-auto max-w-4xl px-4 py-20 sm:py-24">
+    <section className="mx-auto max-w-4xl px-4 py-14 sm:py-20">
       <Link
         href="/designer"
         className="text-sm font-medium text-neutral-600 underline decoration-brand-gold underline-offset-4 hover:text-brand-black"
@@ -196,7 +196,7 @@ export default function DesignerOrderPage({
       <div className="mt-8">
         <Suspense
           fallback={
-            <p className="text-sm text-neutral-500">Loading assigned order…</p>
+            <p className="text-sm text-neutral-600">Loading assigned order…</p>
           }
         >
           <DesignerOrderContent params={params} searchParams={searchParams} />
@@ -295,25 +295,25 @@ async function DesignerOrderContent({
         <CardContent className="space-y-6">
           <dl className="grid gap-5 text-sm sm:grid-cols-2">
             <div>
-              <dt className="font-medium text-neutral-500">Service</dt>
+              <dt className="font-medium text-neutral-600">Service</dt>
               <dd className="mt-1 text-base text-brand-black">
                 {order.serviceName}
               </dd>
             </div>
             <div>
-              <dt className="font-medium text-neutral-500">Quantity</dt>
+              <dt className="font-medium text-neutral-600">Quantity</dt>
               <dd className="mt-1 text-base text-brand-black">
                 {order.quantity}
               </dd>
             </div>
             <div>
-              <dt className="font-medium text-neutral-500">Revisions</dt>
+              <dt className="font-medium text-neutral-600">Revisions</dt>
               <dd className="mt-1 text-base text-brand-black">
                 {formatRevisions(order.revisionsIncluded)}
               </dd>
             </div>
             <div>
-              <dt className="font-medium text-neutral-500">
+              <dt className="font-medium text-neutral-600">
                 Requested deadline
               </dt>
               <dd className="mt-1 text-base text-brand-black">
@@ -323,7 +323,7 @@ async function DesignerOrderContent({
           </dl>
 
           <div>
-            <h3 className="text-sm font-medium text-neutral-500">
+            <h3 className="text-sm font-medium text-neutral-600">
               Project brief
             </h3>
             <p className="mt-2 whitespace-pre-wrap break-words text-sm text-neutral-700">
@@ -367,7 +367,7 @@ async function DesignerOrderContent({
                     {revision.message}
                   </p>
                   {revision.resolvedAt ? (
-                    <p className="mt-2 text-xs text-neutral-500">
+                    <p className="mt-2 text-xs text-neutral-600">
                       Resolved {formatDateTime(revision.resolvedAt)}
                     </p>
                   ) : null}
@@ -402,11 +402,11 @@ async function DesignerOrderContent({
                     <span className="font-semibold text-brand-black">
                       {deliverable.fileName}
                     </span>
-                    <span className="text-xs text-neutral-500">
+                    <span className="text-xs text-neutral-600">
                       {formatFileSize(deliverable.fileSize)}
                     </span>
                   </div>
-                  <p className="mt-1 text-xs text-neutral-500">
+                  <p className="mt-1 text-xs text-neutral-600">
                     Uploaded {formatDateTime(deliverable.createdAt)}
                   </p>
                   {deliverable.note ? (

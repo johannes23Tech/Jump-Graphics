@@ -40,7 +40,7 @@ type MessagesLoadResult =
 
 export default function AdminMessagesPage() {
   return (
-    <section className="mx-auto max-w-4xl px-4 py-20 sm:py-24">
+    <section className="mx-auto max-w-4xl px-4 py-14 sm:py-20">
       <Link
         href="/admin"
         className="text-sm font-medium text-neutral-600 underline decoration-brand-gold underline-offset-4 hover:text-brand-black"
@@ -59,7 +59,7 @@ export default function AdminMessagesPage() {
       <div className="mt-8">
         <Suspense
           fallback={
-            <p className="text-sm text-neutral-500">Loading messages…</p>
+            <p className="text-sm text-neutral-600">Loading messages…</p>
           }
         >
           <MessagesContent />
@@ -165,7 +165,7 @@ async function MessagesContent() {
                 <h2 className="text-lg font-bold text-brand-black">
                   {message.name}
                 </h2>
-                <p className="text-xs text-neutral-500">
+                <p className="text-xs text-neutral-600">
                   {formatDateTime(message.createdAt)}
                 </p>
               </div>

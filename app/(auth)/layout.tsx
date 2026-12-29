@@ -9,7 +9,9 @@ export default function AuthLayout({
   return (
     <div className="flex min-h-screen flex-col">
       <SiteHeader />
-      <main className="flex-1 bg-brand-surface">{children}</main>
+      <main id="main-content" className="flex-1 bg-brand-surface">
+        {children}
+      </main>
       <SiteFooter />
     </div>
   );

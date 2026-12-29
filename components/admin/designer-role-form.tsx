@@ -18,8 +18,14 @@ export function GrantDesignerRoleButton({ userId }: { userId: string }) {
   return (
     <form action={formAction} className="space-y-1">
       <input type="hidden" name="userId" value={userId} />
-      <Button type="submit" variant="gold" size="sm" disabled={isPending}>
-        {isPending ? "Granting…" : "Grant designer role"}
+      <Button
+        type="submit"
+        variant="gold"
+        size="sm"
+        disabled={isPending}
+        aria-busy={isPending}
+      >
+        {isPending ? "Granting role…" : "Grant designer role"}
       </Button>
       {state.status === "error" && state.message ? (
         <p className="text-xs text-red-700">{state.message}</p>
@@ -37,8 +43,14 @@ export function RevokeDesignerRoleButton({ userId }: { userId: string }) {
   return (
     <form action={formAction} className="space-y-1">
       <input type="hidden" name="userId" value={userId} />
-      <Button type="submit" variant="outline" size="sm" disabled={isPending}>
-        {isPending ? "Removing…" : "Remove designer role"}
+      <Button
+        type="submit"
+        variant="outline"
+        size="sm"
+        disabled={isPending}
+        aria-busy={isPending}
+      >
+        {isPending ? "Removing role…" : "Remove designer role"}
       </Button>
       {state.status === "error" && state.message ? (
         <p className="text-xs text-red-700">{state.message}</p>

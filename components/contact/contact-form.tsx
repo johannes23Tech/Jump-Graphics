@@ -98,8 +98,14 @@ export function ContactForm() {
         />
       </div>
 
-      <Button type="submit" variant="gold" size="md" disabled={isPending}>
-        {isPending ? "Sending…" : "Send message"}
+      <Button
+        type="submit"
+        variant="gold"
+        size="md"
+        disabled={isPending}
+        aria-busy={isPending}
+      >
+        {isPending ? "Sending message…" : "Send message"}
       </Button>
     </form>
   );

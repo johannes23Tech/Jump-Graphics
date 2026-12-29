@@ -36,7 +36,7 @@ type DesignersLoadResult =
 
 export default function AdminDesignersPage() {
   return (
-    <section className="mx-auto max-w-4xl px-4 py-20 sm:py-24">
+    <section className="mx-auto max-w-4xl px-4 py-14 sm:py-20">
       <Link
         href="/admin"
         className="text-sm font-medium text-neutral-600 underline decoration-brand-gold underline-offset-4 hover:text-brand-black"
@@ -55,7 +55,7 @@ export default function AdminDesignersPage() {
       <div className="mt-8">
         <Suspense
           fallback={
-            <p className="text-sm text-neutral-500">Loading accounts…</p>
+            <p className="text-sm text-neutral-600">Loading accounts…</p>
           }
         >
           <DesignersContent />
@@ -222,7 +222,7 @@ async function DesignersContent() {
                   {account.email ? (
                     <p className="text-neutral-600">{account.email}</p>
                   ) : null}
-                  <p className="mt-1 text-xs text-neutral-500">
+                  <p className="mt-1 text-xs text-neutral-600">
                     Registered {formatDate(account.createdAt)}
                   </p>
                   <div className="mt-2 flex flex-wrap gap-1.5">

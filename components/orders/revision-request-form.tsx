@@ -46,8 +46,14 @@ export function RevisionRequestForm({ orderId }: { orderId: string }) {
         />
       </div>
 
-      <Button type="submit" variant="outline" size="sm" disabled={isPending}>
-        {isPending ? "Sending request…" : "Request revision"}
+      <Button
+        type="submit"
+        variant="outline"
+        size="sm"
+        disabled={isPending}
+        aria-busy={isPending}
+      >
+        {isPending ? "Sending revision request…" : "Request revision"}
       </Button>
     </form>
   );

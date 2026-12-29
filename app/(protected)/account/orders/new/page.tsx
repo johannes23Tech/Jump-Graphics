@@ -24,7 +24,7 @@ export default function NewOrderPage({
   searchParams: Promise<{ service?: string }>;
 }) {
   return (
-    <section className="mx-auto max-w-3xl px-4 py-20 sm:py-24">
+    <section className="mx-auto max-w-3xl px-4 py-14 sm:py-20">
       <Link
         href="/services"
         className="text-sm font-medium text-neutral-600 underline decoration-brand-gold underline-offset-4 hover:text-brand-black"
@@ -42,7 +42,7 @@ export default function NewOrderPage({
       <div className="mt-8">
         <Suspense
           fallback={
-            <p className="text-sm text-neutral-500">Loading service…</p>
+            <p className="text-sm text-neutral-600">Loading service…</p>
           }
         >
           <NewOrderContent searchParams={searchParams} />

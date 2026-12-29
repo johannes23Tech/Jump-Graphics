@@ -31,13 +31,16 @@ type DesignerOrdersResult =
 
 export default function DesignerPage() {
   return (
-    <section className="mx-auto max-w-4xl px-4 py-20 sm:py-24">
+    <section className="mx-auto max-w-4xl px-4 py-14 sm:py-20">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-4xl font-black tracking-tight text-brand-black">
+          <p className="text-xs font-bold uppercase tracking-[0.22em] text-brand-gold-dark">
+            Production
+          </p>
+          <h1 className="mt-3 text-4xl font-black tracking-tight text-brand-black sm:text-5xl">
             Designer workspace
           </h1>
-          <p className="mt-3 text-neutral-600">
+          <p className="mt-3 text-base leading-relaxed text-neutral-600">
             Only orders explicitly assigned to you appear here.
           </p>
         </div>
@@ -52,7 +55,7 @@ export default function DesignerPage() {
       <div className="mt-8">
         <Suspense
           fallback={
-            <p className="text-sm text-neutral-500">Loading assigned orders…</p>
+            <p className="text-sm text-neutral-600">Loading assigned orders…</p>
           }
         >
           <DesignerOrdersContent />
@@ -182,7 +185,7 @@ async function DesignerOrdersContent() {
                 <p className="mt-1 text-sm text-neutral-700">
                   {order.serviceName} · Quantity {order.quantity}
                 </p>
-                <p className="mt-1 text-xs text-neutral-500">
+                <p className="mt-1 text-xs text-neutral-600">
                   Placed {formatDate(order.createdAt)} · Deadline{" "}
                   {order.deadline ? formatDateOnly(order.deadline) : "not set"}{" "}
                   · {formatRevisions(order.revisionsIncluded)}

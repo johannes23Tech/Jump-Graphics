@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState } from "react";
+import { useActionState, useState } from "react";
 
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
@@ -20,6 +20,9 @@ export function PaymentReviewForm({
     reviewPayment,
     initialReviewPaymentFormState,
   );
+  const [pendingDecision, setPendingDecision] = useState<
+    "verified" | "rejected" | null
+  >(null);
 
   return (
     <form action={formAction} className="space-y-4">
@@ -57,18 +60,26 @@ export function PaymentReviewForm({
           variant="gold"
           size="sm"
           disabled={isPending}
+          aria-busy={isPending && pendingDecision === "verified"}
+          onClick={() => setPendingDecision("verified")}
         >
-          {isPending ? "Saving…" : "Verify payment"}
+          {isPending && pendingDecision === "verified"
+            ? "Verifying payment…"
+            : "Verify payment"}
         </Button>
         <Button
           type="submit"
           name="decision"
           value="rejected"
-          variant="outline"
+          variant="danger"
           size="sm"
           disabled={isPending}
+          aria-busy={isPending && pendingDecision === "rejected"}
+          onClick={() => setPendingDecision("rejected")}
         >
-          Reject proof
+          {isPending && pendingDecision === "rejected"
+            ? "Rejecting proof…"
+            : "Reject proof"}
         </Button>
       </div>
     </form>

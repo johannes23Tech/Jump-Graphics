@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="1200" viewBox="0 0 900 1200">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1d1b17"/>
+      <stop offset="1" stop-color="#0d0d0c"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="75%" cy="25%" r="60%">
+      <stop offset="0" stop-color="#d4a922" stop-opacity="0.42"/>
+      <stop offset="1" stop-color="#d4a922" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="900" height="1200" fill="url(#bg)"/>
+  <rect width="900" height="1200" fill="url(#glow)"/>
+  <g fill="none" stroke="#d4a922">
+    <circle cx="640" cy="300" r="250" stroke-width="3" stroke-opacity="0.5"/>
+    <circle cx="640" cy="300" r="180" stroke-width="10"/>
+    <circle cx="640" cy="300" r="110" stroke-width="22" stroke-opacity="0.9"/>
+    <circle cx="640" cy="300" r="42" fill="#d4a922"/>
+  </g>
+  <path d="M0 720L900 600V1200H0Z" fill="#c49a1a" opacity="0.12"/>
+  <text x="76" y="100" fill="#c49a1a" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" letter-spacing="6">JUMP GRAPHICS · SAMPLE CONCEPT</text>
+  <text x="72" y="750" fill="#faf8f3" font-family="Arial, Helvetica, sans-serif" font-size="164" font-weight="900" letter-spacing="-5">UNLOCKED</text>
+  <rect x="76" y="796" width="110" height="10" fill="#d4a922"/>
+  <text x="76" y="880" fill="#d4a922" font-family="Arial, Helvetica, sans-serif" font-size="44" font-weight="900" letter-spacing="12">YOUTH NIGHT</text>
+  <text x="78" y="1080" fill="#faf8f3" fill-opacity="0.62" font-family="Arial, Helvetica, sans-serif" font-size="20" letter-spacing="4">ILLUSTRATIVE MOCKUP · NOT A REAL CLIENT PROJECT</text>
+  <g fill="#d4a922">
+    <circle cx="76" cy="1122" r="5"/><circle cx="100" cy="1122" r="5"/><circle cx="124" cy="1122" r="5"/>
+  </g>
+</svg>

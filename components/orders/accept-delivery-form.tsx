@@ -29,8 +29,14 @@ export function AcceptDeliveryForm({ orderId }: { orderId: string }) {
         </Alert>
       ) : null}
 
-      <Button type="submit" variant="gold" size="sm" disabled={isPending}>
-        {isPending ? "Accepting…" : "Accept delivery"}
+      <Button
+        type="submit"
+        variant="gold"
+        size="sm"
+        disabled={isPending}
+        aria-busy={isPending}
+      >
+        {isPending ? "Accepting delivery…" : "Accept delivery"}
       </Button>
     </form>
   );

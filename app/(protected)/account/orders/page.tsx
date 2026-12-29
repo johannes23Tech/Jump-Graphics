@@ -23,7 +23,7 @@ export const metadata: Metadata = {
 
 export default function AccountOrdersPage() {
   return (
-    <section className="mx-auto max-w-4xl px-4 py-20 sm:py-24">
+    <section className="mx-auto max-w-4xl px-4 py-14 sm:py-20">
       <Link
         href="/account"
         className="text-sm font-medium text-neutral-600 underline decoration-brand-gold underline-offset-4 hover:text-brand-black"
@@ -32,22 +32,25 @@ export default function AccountOrdersPage() {
       </Link>
       <div className="mt-3 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-4xl font-black tracking-tight text-brand-black">
+          <p className="text-xs font-bold uppercase tracking-[0.22em] text-brand-gold-dark">
+            Client portal
+          </p>
+          <h1 className="mt-3 text-4xl font-black tracking-tight text-brand-black sm:text-5xl">
             My orders
           </h1>
-          <p className="mt-3 text-neutral-600">
+          <p className="mt-3 text-base leading-relaxed text-neutral-600">
             Track your design orders and payment status.
           </p>
         </div>
         <Link href="/services" className={buttonClasses("gold", "md")}>
-          New order
+          Start a new order
         </Link>
       </div>
 
       <div className="mt-8">
         <Suspense
           fallback={
-            <p className="text-sm text-neutral-500">Loading your orders…</p>
+            <p className="text-sm text-neutral-600">Loading your orders…</p>
           }
         >
           <OrdersContent />
@@ -113,7 +116,7 @@ async function OrdersContent() {
                     {orderStatusLabel(order.status)}
                   </Badge>
                 </div>
-                <p className="mt-1 text-xs text-neutral-500">
+                <p className="mt-1 text-xs text-neutral-600">
                   {order.orderNumber} · Placed {formatDate(order.createdAt)}
                 </p>
                 <p className="mt-2 text-sm text-neutral-700">
@@ -127,7 +130,7 @@ async function OrdersContent() {
                 href={`/account/orders/${order.id}`}
                 className={buttonClasses("outline", "sm")}
               >
-                View order
+                View order details
               </Link>
             </CardHeader>
           </Card>

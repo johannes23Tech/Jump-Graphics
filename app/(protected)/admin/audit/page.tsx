@@ -52,7 +52,7 @@ export default function AdminAuditPage({
   searchParams: Promise<{ page?: string }>;
 }) {
   return (
-    <section className="mx-auto max-w-5xl px-4 py-20 sm:py-24">
+    <section className="mx-auto max-w-5xl px-4 py-14 sm:py-20">
       <Link
         href="/admin"
         className="text-sm font-medium text-neutral-600 underline decoration-brand-gold underline-offset-4 hover:text-brand-black"
@@ -71,7 +71,7 @@ export default function AdminAuditPage({
       <div className="mt-8">
         <Suspense
           fallback={
-            <p className="text-sm text-neutral-500">Loading audit entries…</p>
+            <p className="text-sm text-neutral-600">Loading audit entries…</p>
           }
         >
           <AuditContent searchParams={searchParams} />
@@ -234,7 +234,7 @@ async function AuditContent({
               <li key={entry.id} className="py-4 text-sm first:pt-0 last:pb-0">
                 <div className="flex flex-wrap items-center gap-2">
                   <Badge variant="neutral">{entry.action}</Badge>
-                  <span className="text-xs text-neutral-500">
+                  <span className="text-xs text-neutral-600">
                     {formatDateTime(entry.createdAt)}
                   </span>
                 </div>
@@ -247,7 +247,7 @@ async function AuditContent({
                   {entry.entityType}
                   {entry.entityId ? ` · ${entry.entityId}` : ""}
                 </p>
-                <p className="mt-1 break-words text-xs text-neutral-500">
+                <p className="mt-1 break-words text-xs text-neutral-600">
                   {formatMetadata(entry.metadata)}
                 </p>
               </li>
