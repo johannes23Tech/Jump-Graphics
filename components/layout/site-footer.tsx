@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { cacheLife } from "next/cache";
 
+import { BrandLogo } from "@/components/layout/brand-logo";
 import { CopyEmailButton } from "@/components/ui/copy-email-button";
 import { brand } from "@/config/brand";
 import { footerLinks } from "@/config/site";
@@ -32,12 +33,7 @@ export async function SiteFooter() {
         <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-4">
           <div>
             <div className="flex items-center gap-2.5">
-              <span
-                aria-hidden="true"
-                className="flex h-8 w-8 items-center justify-center rounded-md bg-brand-gold text-sm font-black tracking-tight text-brand-black"
-              >
-                J
-              </span>
+              <BrandLogo className="border border-white/15" />
               <p className="text-lg font-black tracking-tight">{brand.name}</p>
             </div>
             <p className="mt-3 text-xs font-bold uppercase tracking-[0.18em] text-brand-gold-light">

@@ -1,7 +1,25 @@
 import type { NextConfig } from "next";
 
+const supabaseHostname = (() => {
+  try {
+    const host = new URL(process.env.NEXT_PUBLIC_SUPABASE_URL ?? "").hostname;
+    return host || "*.supabase.co";
+  } catch {
+    return "*.supabase.co";
+  }
+})();
+
 const nextConfig: NextConfig = {
   /* config options here */
+  images: {
+    remotePatterns: [
+      {
+        protocol: "https",
+        hostname: supabaseHostname,
+        pathname: "/storage/v1/object/public/**",
+      },
+    ],
+  },
   experimental: {
     agentFeedback: true,
     serverActions: {

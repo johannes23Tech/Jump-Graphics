@@ -483,9 +483,10 @@ with the owner role.
   - Split hero with staggered copy and a three-image tilted mockup stack.
   - Client-types trust strip (Individuals, Churches, Businesses, Organisations).
   - Filterable "Selected Work" gallery with accessible lightbox
-    (`components/portfolio/work-gallery.tsx`, `config/portfolio.ts`), clear
-    "illustrative sample concept" labelling, and six custom SVG sample mockups
-    in `public/portfolio/`.
+    (`components/portfolio/work-gallery.tsx`, `config/portfolio.ts`),
+    initially shipped with six custom SVG sample mockups in `public/portfolio/`.
+    Those dummy images and sample items were later removed in favour of the
+    admin-managed, database-backed portfolio described below.
   - Grid-line "How It Works" with the Step 03 EFT-verification note.
   - Charcoal "Why JUMP GRAPHICS" band with the "eligible standard orders"
     revision clarification.
@@ -498,8 +499,8 @@ with the owner role.
     naming updated to JUMP GRAPHICS, fixed copyright spacing, copyable email,
     prefilled WhatsApp.
   - `components/ui/copy-email-button.tsx` — clipboard with fallback and
-    "Copied!" feedback; the real contact email from `business_settings`
-    (`hello@jumpstudio.co.za`) is preserved.
+    "Copied!" feedback; the contact email comes from `business_settings` (later
+    updated to `jumpstudio11@gmail.com`).
 - Public pages redesigned: `/services` (cards + single gold "Contact us" CTA),
   `/rate-card` (QR stable-URL note + gold "Order a design"), `/contact`
   (channel cards, copy email, prefilled WhatsApp), legal pages, `/login`,
@@ -523,6 +524,113 @@ with the owner role.
   lightbox (Escape/focus/scroll lock) work, copy-email feedback works, WhatsApp
   links are prefilled, signed-out header shows "Client portal", and reduced
   motion disables animations.
+
+## Landing catalog, brand logo and admin-managed portfolio
+
+**Status: Code complete and locally verified; migration 0008 still needs to be applied before portfolio uploads work live.**
+
+### Added / changed
+
+- Contact email updated in Supabase (`business_settings.id = 1`) to
+  `jumpstudio11@gmail.com`; public pages read the address from the database via
+  `getBusinessSettings()` rather than hardcoding it. Migration 0008 also
+  includes an idempotent conditional update from the old placeholder for fresh
+  environments.
+- Brand logo extracted from the supplied teal/blue geometric mark as
+  `public/brand/logo.png` (512×512) and `app/icon.png` (256×256); deleted
+  `app/favicon.ico`. Added `components/layout/brand-logo.tsx` and used it in
+  the header, footer, hero fallback and empty-state card.
+- Removed the six static dummy portfolio SVGs from `public/portfolio/` and the
+  sample items from `config/portfolio.ts`; that file now only defines
+  categories, tags, types and restrained category badge tints.
+- Database-backed public gallery:
+  - `lib/portfolio/get-portfolio-items.ts` loads active portfolio rows on the
+    server (`"use cache"`, tag `portfolio`, `cacheLife("hours")`), resolves the
+    public storage URL, and fails soft to an empty list so the homepage stays
+    available before the migration is applied.
+  - `app/(public)/page.tsx` loads the hero preview (1–3 real pieces, or the logo
+    card when empty) and wraps the gallery in `Suspense` with
+    `components/portfolio/work-gallery-skeleton.tsx`.
+  - `components/portfolio/work-gallery.tsx`: honest "Portfolio coming soon"
+    empty state until work is uploaded; All / Event Flyer / Church Graphics /
+    Brand Identity filters; compact secondary tag row (`Sermon Packs`,
+    `Print + Social`, `Fast Turnaround`) with per-tag counts; live project
+    count; clear-filters and empty-filter states; distinct restrained category
+    badge tints; framed `object-contain` images with loading skeleton and
+    cached-image handling; hover lift; accessible Preview modal (focus trap,
+    Escape, scroll lock, focus restore, labelled dialog) with gold "Order this
+    style" CTA to `/services`.
+- Admin portfolio management:
+  - `app/(protected)/admin/portfolio/page.tsx` gated by `services.manage`, with
+    upload form (`components/admin/portfolio-upload-form.tsx`), gallery list,
+    visibility toggle and delete
+    (`components/admin/portfolio-item-actions.tsx`), plus a missing-migration
+    setup warning. Admin dashboard adds a permission-gated Portfolio tool.
+  - Server actions in `lib/portfolio/actions.ts` validate with Zod, verify image
+    format and dimensions with Sharp (PNG/JPG/WebP, 8 MB max, 12000 px max per
+    side), upload to the public `portfolio` bucket, write
+    `portfolio_items` through the user-scoped Supabase client (RLS enforced),
+    record audit events, and invalidate the `portfolio` cache tag plus `/` and
+    `/admin/portfolio`.
+- `supabase/migrations/0008_portfolio.sql` (idempotent): `portfolio_items`
+  table, active/sort index, `updated_at` trigger, RLS policies (public reads
+  active rows; `services.manage` reads all and inserts/updates/deletes), public
+  8 MB `portfolio` storage bucket limited to PNG/JPG/WebP, storage object
+  policies for staff with `services.manage`, and the conditional old-email
+  update.
+- Landing polish: slow-drifting low-opacity ambient radial orbs behind the hero
+  and CTA bands (transform/opacity only, disabled under reduced motion), ~2.8%
+  grain overlay, 6-element 120ms-staggered hero entrance (~550ms ease-out),
+  gold gradient nav underline, and verified scroll reveals. Mobile hero/CTA/menu
+  actions keep Client portal, Rate Card and prefilled WhatsApp prominent with
+  40px tap targets. Footer logo tile uses a light tile for contrast; footer
+  email button never truncates; both Copy buttons show `Copied!` and fall back
+  to selection copy when the async clipboard is blocked.
+- `next.config.ts` allows Next Image to load Supabase public storage objects;
+  `sharp` added as a direct dependency for upload validation.
+- Business rules preserved: EFT-only first payment, proof upload claims payment
+  only, `payments.verify` gates verification, two revision rounds per order
+  snapshot, static QR destination `/rate-card`, no hosted QR menu, no card
+  data, and no changes to frozen Milestone 0 files or `app/layout.tsx` font
+  configuration.
+
+### Verification
+
+- `npm run lint`, `npx tsc --noEmit`, and `npm run build` all pass (29 routes
+  including `/admin/portfolio`). The build log prints the expected fail-soft
+  "Could not find the table `public.portfolio_items`" message until migration
+  0008 is applied.
+- Local production headless Chrome suite: **40/40 checks passed** — scroll
+  reveals start hidden off-screen and all 13 desktop reveals (plus mobile
+  reveals) become visible after scrolling; hero stagger timing; drifting orbs;
+  grain; nav underline; progress bar; loaded header/footer logos and favicon;
+  no dummy portfolio images; empty-state gallery; EFT verification note;
+  revision-round detail; new email from DB and no old email; untruncated
+  footer email; both Copy buttons plus clipboard fallback; no 375px horizontal
+  overflow; 40px mobile actions; mobile menu Rate Card/Client portal/prefilled
+  WhatsApp; reduced-motion disabling; all public pages load without console
+  errors; signed-out `/admin/portfolio` redirects to login; logo/icon assets
+  return 200.
+- Temporary local preview route (not committed) exercised the populated
+  catalog with four fixture items: **19/19 checks passed** — live count,
+  category and tag filters, per-tag counts, combined empty-filter state, clear
+  filters, distinct badge tints, no clipped text, contained images with
+  skeleton removal, accessible Preview modal (focus trap, Escape, scroll lock,
+  close and focus restore), Order this style link to `/services`, mobile modal
+  fitting 375×812, and no console/runtime errors.
+
+### Remaining / pending
+
+- **Apply `supabase/migrations/0008_portfolio.sql` in the Supabase SQL Editor**
+  (project ref `zlodxfrbklbqubjdlufs`). Local environment has no database
+  password/access token/DDL path. Until applied:
+  - `/admin/portfolio` shows a "Portfolio setup required" warning and disables
+    uploading.
+  - The homepage shows the empty "Portfolio coming soon" state.
+  - After applying, reload `/admin/portfolio` and upload the first piece; the
+    upload action invalidates the `portfolio` cache and refreshes the homepage.
+- Owner login browser check for `/admin/portfolio` (owner password is not
+  available in local environment).
 
 ## Deployment
 

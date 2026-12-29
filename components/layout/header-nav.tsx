@@ -1,10 +1,11 @@
 "use client";
 
-import { Menu, X } from "lucide-react";
+import { Menu, MessageCircle, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 
+import { BrandLogo } from "@/components/layout/brand-logo";
 import { buttonClasses } from "@/components/ui/button";
 import { brand } from "@/config/brand";
 import { navigation } from "@/config/site";
@@ -14,6 +15,7 @@ type HeaderNavProps = {
   accountHref: string;
   accountLabel: string;
   signedIn: boolean;
+  whatsappHref?: string;
 };
 
 function isActivePath(pathname: string, href: string) {
@@ -25,10 +27,26 @@ export function HeaderNav({
   accountHref,
   accountLabel,
   signedIn,
+  whatsappHref,
 }: HeaderNavProps) {
   const pathname = usePathname();
   const [openPath, setOpenPath] = useState<string | null>(null);
   const open = openPath === pathname;
+
+  const whatsappContent = (
+    <>
+      <span className="inline-flex items-center gap-2">
+        <MessageCircle
+          className="h-4 w-4 text-brand-gold-dark"
+          aria-hidden="true"
+        />
+        WhatsApp inquiry
+      </span>
+      <span className="text-xs font-medium text-neutral-600">
+        Pre-filled message
+      </span>
+    </>
+  );
 
   return (
     <header className="sticky top-0 z-40 border-b border-neutral-200/80 bg-white/90 backdrop-blur-md">
@@ -38,12 +56,7 @@ export function HeaderNav({
           className="flex shrink-0 items-center gap-2.5 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold-dark focus-visible:ring-offset-4"
           aria-label={`${brand.name} home`}
         >
-          <span
-            aria-hidden="true"
-            className="flex h-8 w-8 items-center justify-center rounded-md bg-brand-black text-sm font-black tracking-tight text-brand-gold-light"
-          >
-            J
-          </span>
+          <BrandLogo className="border border-neutral-200" />
           <span className="text-[15px] font-black tracking-tight text-brand-black sm:text-base">
             {brand.name}
           </span>
@@ -135,7 +148,7 @@ export function HeaderNav({
               );
             })}
           </nav>
-          <div className="mt-3 border-t border-neutral-200 pt-4">
+          <div className="mt-3 space-y-2 border-t border-neutral-200 pt-4">
             <Link
               href={accountHref}
               className="flex min-h-12 items-center justify-between rounded-lg border border-neutral-200 px-4 text-base font-semibold text-brand-black transition-colors hover:border-brand-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold-dark"
@@ -145,6 +158,23 @@ export function HeaderNav({
                 {signedIn ? "Manage orders" : "Sign in to view orders"}
               </span>
             </Link>
+            {whatsappHref ? (
+              <a
+                href={whatsappHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex min-h-12 items-center justify-between gap-3 rounded-lg border border-neutral-200 px-4 text-base font-semibold text-brand-black transition-colors hover:border-brand-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold-dark"
+              >
+                {whatsappContent}
+              </a>
+            ) : (
+              <Link
+                href="/contact"
+                className="flex min-h-12 items-center justify-between gap-3 rounded-lg border border-neutral-200 px-4 text-base font-semibold text-brand-black transition-colors hover:border-brand-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold-dark"
+              >
+                {whatsappContent}
+              </Link>
+            )}
           </div>
         </div>
       ) : null}

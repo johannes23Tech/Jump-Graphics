@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { Suspense } from "react";
 import {
   ArrowRight,
   Building2,
@@ -10,6 +11,7 @@ import {
   Heart,
   Info,
   Layers,
+  LogIn,
   MessageCircle,
   Palette,
   ShieldCheck,
@@ -18,11 +20,15 @@ import {
 } from "lucide-react";
 
 import { WorkGallery } from "@/components/portfolio/work-gallery";
+import { WorkGallerySkeleton } from "@/components/portfolio/work-gallery-skeleton";
 import { buttonClasses } from "@/components/ui/button";
 import { CopyEmailButton } from "@/components/ui/copy-email-button";
 import { Reveal } from "@/components/ui/reveal";
 import { brand } from "@/config/brand";
+import type { PortfolioItem } from "@/config/portfolio";
 import { getBusinessSettings } from "@/lib/business-settings/get-business-settings";
+import { getPortfolioItems } from "@/lib/portfolio/get-portfolio-items";
+import { cn } from "@/lib/utils/cn";
 import { whatsappInquiryUrl } from "@/lib/utils/whatsapp";
 
 export const metadata: Metadata = {
@@ -90,12 +96,24 @@ const audiences = [
 ];
 
 export default async function HomePage() {
-  const settings = await getBusinessSettings();
+  const [settings, items] = await Promise.all([
+    getBusinessSettings(),
+    getPortfolioItems(),
+  ]);
 
   return (
     <>
       {/* Hero */}
-      <section className="hero-backdrop bg-grain relative overflow-hidden">
+      <section className="hero-backdrop bg-grain relative isolate overflow-hidden">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 overflow-hidden"
+        >
+          <div className="ambient-orb ambient-orb-a orb-gold -left-24 top-[-14%] h-[420px] w-[420px]" />
+          <div className="ambient-orb ambient-orb-b orb-teal right-[-10%] top-[16%] h-[460px] w-[460px]" />
+          <div className="ambient-orb ambient-orb-c orb-warm bottom-[-26%] left-[30%] h-[380px] w-[380px]" />
+        </div>
+
         <div className="relative z-10 mx-auto grid max-w-7xl items-center gap-12 px-4 pb-20 pt-14 sm:px-6 sm:pb-24 sm:pt-20 lg:grid-cols-[1.05fr_0.95fr] lg:gap-10 lg:px-8 lg:pb-28 lg:pt-24">
           <div>
             <p
@@ -133,62 +151,46 @@ export default async function HomePage() {
                 View rate card
               </Link>
             </div>
-            <p
-              className="hero-animate mt-5 text-sm text-neutral-600"
-              style={{ animationDelay: "420ms" }}
+
+            <div
+              className="hero-animate mt-5 space-y-4"
+              style={{ animationDelay: "480ms" }}
             >
-              EFT payments · Two revision rounds on eligible standard orders
-            </p>
+              <p className="text-sm text-neutral-600">
+                EFT payments · Two revision rounds on eligible standard orders
+              </p>
+              <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm font-semibold">
+                <Link
+                  href="/login?next=%2Faccount"
+                  className="inline-flex min-h-10 items-center gap-2 rounded-sm text-brand-black underline decoration-brand-gold underline-offset-4 transition-colors hover:text-brand-gold-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold-dark focus-visible:ring-offset-2"
+                >
+                  <LogIn
+                    className="h-4 w-4 text-brand-gold-dark"
+                    aria-hidden="true"
+                  />
+                  Client portal
+                </Link>
+                <a
+                  href={whatsappInquiryUrl(settings.whatsapp)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-10 items-center gap-2 rounded-sm text-brand-black underline decoration-brand-gold underline-offset-4 transition-colors hover:text-brand-gold-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold-dark focus-visible:ring-offset-2"
+                >
+                  <MessageCircle
+                    className="h-4 w-4 text-brand-gold-dark"
+                    aria-hidden="true"
+                  />
+                  WhatsApp inquiry
+                </a>
+              </div>
+            </div>
           </div>
 
           <div
             className="hero-animate group relative mx-auto h-[430px] w-full max-w-[540px] sm:h-[520px] lg:h-[560px]"
-            style={{ animationDelay: "480ms" }}
-            role="img"
-            aria-label="Layered preview of sample design concepts: a brand identity suite, an event flyer and a church sermon series poster."
+            style={{ animationDelay: "600ms" }}
           >
-            <div className="absolute right-0 top-2 w-[58%] rotate-[4deg] overflow-hidden rounded-xl border border-white/80 bg-white p-2 shadow-[0_30px_60px_-25px_rgba(20,20,20,0.45)] transition-transform duration-700 ease-out group-hover:-translate-y-1.5 group-hover:translate-x-1.5 group-hover:rotate-[6deg]">
-              <Image
-                src="/portfolio/brand-identity.svg"
-                alt=""
-                width={1200}
-                height={900}
-                unoptimized
-                loading="eager"
-                fetchPriority="high"
-                className="aspect-[4/3] w-full rounded-lg object-cover"
-              />
-            </div>
-
-            <div className="hero-float absolute left-0 top-[16%] w-[46%]">
-              <div className="w-full -rotate-[6deg] overflow-hidden rounded-xl border border-white/80 bg-white p-2 shadow-[0_28px_55px_-25px_rgba(20,20,20,0.5)] transition-transform duration-700 ease-out group-hover:-translate-x-2 group-hover:-translate-y-1 group-hover:-rotate-[8deg]">
-                <Image
-                  src="/portfolio/event-flyer.svg"
-                  alt=""
-                  width={900}
-                  height={1200}
-                  unoptimized
-                  loading="eager"
-                  className="aspect-[3/4] w-full rounded-lg object-cover"
-                />
-              </div>
-            </div>
-
-            <div className="absolute left-[28%] top-[28%] w-[52%] rotate-[2deg] overflow-hidden rounded-xl border border-white/80 bg-white p-2 shadow-[0_34px_70px_-25px_rgba(20,20,20,0.55)] transition-transform duration-700 ease-out group-hover:-translate-y-2.5 group-hover:rotate-0">
-              <Image
-                src="/portfolio/sermon-series.svg"
-                alt=""
-                width={900}
-                height={1200}
-                unoptimized
-                loading="eager"
-                className="aspect-[3/4] w-full rounded-lg object-cover"
-              />
-            </div>
-
-            <div className="absolute bottom-1 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full border border-neutral-200 bg-white/95 px-3.5 py-1.5 text-[11px] font-semibold tracking-wide text-neutral-700 shadow-sm backdrop-blur">
-              Sample concepts · illustrative mockups
-            </div>
+            <HeroWorkPreview items={items} />
           </div>
         </div>
       </section>
@@ -223,7 +225,9 @@ export default async function HomePage() {
       </section>
 
       {/* Selected Work */}
-      <WorkGallery />
+      <Suspense fallback={<WorkGallerySkeleton />}>
+        <SelectedWorkSection />
+      </Suspense>
 
       {/* How it works */}
       <section
@@ -322,8 +326,16 @@ export default async function HomePage() {
       </section>
 
       {/* Ready to start */}
-      <section className="relative overflow-hidden bg-white py-20 sm:py-24 lg:py-28">
-        <div className="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-[1.1fr_0.9fr] lg:items-center lg:px-8">
+      <section className="bg-grain relative isolate overflow-hidden bg-white py-20 sm:py-24 lg:py-28">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 overflow-hidden"
+        >
+          <div className="ambient-orb ambient-orb-b orb-gold -right-24 top-[-18%] h-[380px] w-[380px] opacity-45" />
+          <div className="ambient-orb ambient-orb-c orb-teal bottom-[-32%] left-[-8%] h-[400px] w-[400px] opacity-35" />
+        </div>
+
+        <div className="relative z-10 mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-[1.1fr_0.9fr] lg:items-center lg:px-8">
           <Reveal>
             <p className="text-xs font-bold uppercase tracking-[0.22em] text-brand-gold-dark">
               Ready to start?
@@ -349,6 +361,24 @@ export default async function HomePage() {
                 <MessageCircle className="h-4 w-4" aria-hidden="true" />
                 Chat on WhatsApp
               </a>
+            </div>
+            <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm font-semibold">
+              <Link
+                href="/login?next=%2Faccount"
+                className="inline-flex min-h-10 items-center gap-2 rounded-sm text-brand-black underline decoration-brand-gold underline-offset-4 transition-colors hover:text-brand-gold-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold-dark focus-visible:ring-offset-2"
+              >
+                <LogIn
+                  className="h-4 w-4 text-brand-gold-dark"
+                  aria-hidden="true"
+                />
+                Client portal
+              </Link>
+              <Link
+                href="/rate-card"
+                className="inline-flex min-h-10 items-center gap-2 rounded-sm text-brand-black underline decoration-brand-gold underline-offset-4 transition-colors hover:text-brand-gold-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold-dark focus-visible:ring-offset-2"
+              >
+                View rate card
+              </Link>
             </div>
           </Reveal>
 
@@ -381,5 +411,151 @@ export default async function HomePage() {
         </div>
       </section>
     </>
+  );
+}
+
+async function SelectedWorkSection() {
+  const items = await getPortfolioItems();
+  return <WorkGallery items={items} />;
+}
+
+function HeroWorkPreview({ items }: { items: PortfolioItem[] }) {
+  if (items.length === 0) {
+    return <HeroBrandCard />;
+  }
+
+  const previewItems = items.slice(0, 3);
+
+  if (previewItems.length === 1) {
+    return (
+      <div className="flex h-full items-center justify-center">
+        <HeroWorkCard
+          item={previewItems[0]}
+          highPriority
+          className="w-[68%] max-w-[320px] -rotate-[2deg] group-hover:-translate-y-1.5 group-hover:rotate-0"
+        />
+        <HeroWorkCaption />
+      </div>
+    );
+  }
+
+  if (previewItems.length === 2) {
+    return (
+      <>
+        <HeroWorkCard
+          item={previewItems[0]}
+          highPriority
+          className="absolute left-[2%] top-[10%] w-[52%] -rotate-[5deg] group-hover:-translate-x-1.5 group-hover:-translate-y-1 group-hover:-rotate-[7deg]"
+        />
+        <HeroWorkCard
+          item={previewItems[1]}
+          className="absolute right-[2%] top-[18%] w-[50%] rotate-[4deg] group-hover:translate-x-1.5 group-hover:-translate-y-1.5 group-hover:rotate-[6deg]"
+        />
+        <HeroWorkCaption />
+      </>
+    );
+  }
+
+  return (
+    <>
+      <HeroWorkCard
+        item={previewItems[0]}
+        highPriority
+        className="absolute right-0 top-2 w-[58%] rotate-[4deg] group-hover:translate-x-1.5 group-hover:-translate-y-1.5 group-hover:rotate-[6deg]"
+      />
+      <div className="hero-float absolute left-0 top-[16%] w-[46%]">
+        <HeroWorkCard
+          item={previewItems[1]}
+          className="-rotate-[6deg] group-hover:-translate-x-2 group-hover:-translate-y-1 group-hover:-rotate-[8deg]"
+        />
+      </div>
+      <HeroWorkCard
+        item={previewItems[2]}
+        className="absolute left-[28%] top-[28%] w-[52%] rotate-[2deg] group-hover:-translate-y-2.5 group-hover:rotate-0"
+      />
+      <HeroWorkCaption />
+    </>
+  );
+}
+
+function HeroWorkCard({
+  item,
+  className,
+  highPriority = false,
+}: {
+  item: PortfolioItem;
+  className?: string;
+  highPriority?: boolean;
+}) {
+  return (
+    <div
+      className={cn(
+        "overflow-hidden rounded-xl border border-white/80 bg-white p-2 shadow-[0_30px_60px_-25px_rgba(20,20,20,0.45)] transition-transform duration-700 ease-out",
+        className,
+      )}
+    >
+      <div className="relative flex aspect-[4/5] items-center justify-center overflow-hidden rounded-lg bg-brand-muted p-1.5">
+        <Image
+          src={item.image}
+          alt=""
+          width={item.width}
+          height={item.height}
+          sizes="(max-width: 1024px) 45vw, 260px"
+          loading="eager"
+          fetchPriority={highPriority ? "high" : "auto"}
+          className="h-full w-full rounded-md bg-white object-contain"
+        />
+      </div>
+    </div>
+  );
+}
+
+function HeroWorkCaption() {
+  return (
+    <div className="absolute bottom-1 left-1/2 z-20 -translate-x-1/2 whitespace-nowrap rounded-full border border-neutral-200 bg-white/95 px-3.5 py-1.5 text-[11px] font-semibold tracking-wide text-neutral-700 shadow-sm backdrop-blur">
+      Selected work
+    </div>
+  );
+}
+
+function HeroBrandCard() {
+  return (
+    <div className="flex h-full items-center justify-center">
+      <div
+        aria-hidden="true"
+        className="absolute right-[8%] top-[8%] h-24 w-24 rotate-6 rounded-2xl border border-brand-gold/30 bg-white/70 shadow-sm"
+      />
+      <div
+        aria-hidden="true"
+        className="absolute bottom-[12%] left-[4%] h-20 w-20 -rotate-6 rounded-xl bg-brand-black/[0.04]"
+      />
+      <div className="relative w-[72%] max-w-[330px] -rotate-[2deg] rounded-2xl border border-neutral-200 bg-white p-4 shadow-[0_30px_70px_-30px_rgba(20,20,20,0.45)] transition-transform duration-700 ease-out group-hover:rotate-0 sm:p-5">
+        <div className="flex aspect-square items-center justify-center rounded-xl border border-neutral-100 bg-white p-4">
+          <Image
+            src="/brand/logo.png"
+            alt=""
+            width={512}
+            height={512}
+            loading="eager"
+            fetchPriority="high"
+            sizes="(max-width: 1024px) 40vw, 260px"
+            className="h-full w-full object-contain"
+          />
+        </div>
+        <div className="mt-4 flex items-center justify-between gap-3 border-t border-neutral-100 pt-4">
+          <div className="min-w-0">
+            <p className="text-xs font-black uppercase tracking-[0.18em] text-brand-black">
+              {brand.name}
+            </p>
+            <p className="mt-0.5 text-[11px] text-neutral-500">
+              {brand.tagline}
+            </p>
+          </div>
+          <span className="shrink-0 rounded-full bg-brand-gold/20 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-brand-gold-dark ring-1 ring-inset ring-brand-gold/40">
+            Portfolio
+          </span>
+        </div>
+      </div>
+    </div>
   );
 }

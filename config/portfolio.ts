@@ -1,7 +1,27 @@
-export type PortfolioCategory =
-  | "Event Flyer"
-  | "Church Graphics"
-  | "Brand Identity";
+export const PORTFOLIO_CATEGORIES = [
+  "Event Flyer",
+  "Church Graphics",
+  "Brand Identity",
+] as const;
+
+export type PortfolioCategory = (typeof PORTFOLIO_CATEGORIES)[number];
+
+export const portfolioFilters = ["All", ...PORTFOLIO_CATEGORIES] as const;
+
+export type PortfolioFilter = (typeof portfolioFilters)[number];
+
+/**
+ * Secondary tags used to add a compact discovery row under the category
+ * filters. Keep this list in sync with the check constraint in
+ * supabase/migrations/0008_portfolio.sql.
+ */
+export const PORTFOLIO_TAGS = [
+  "Sermon Packs",
+  "Print + Social",
+  "Fast Turnaround",
+] as const;
+
+export type PortfolioTag = (typeof PORTFOLIO_TAGS)[number];
 
 export type PortfolioItem = {
   id: string;
@@ -12,83 +32,36 @@ export type PortfolioItem = {
   width: number;
   height: number;
   alt: string;
-  fit?: "cover" | "contain";
+  tags: PortfolioTag[];
+  sortOrder: number;
+  createdAt: string;
 };
 
-export const portfolioFilters = [
-  "All",
-  "Event Flyer",
-  "Church Graphics",
-  "Brand Identity",
-] as const;
-
-export type PortfolioFilter = (typeof portfolioFilters)[number];
-
 /**
- * Illustrative sample concepts used as placeholder portfolio proof until real
- * client work is supplied. Do not present these as real client projects.
+ * Restrained, distinct badge tints per category. Gold stays reserved for the
+ * primary CTA; these tints only label each discipline.
  */
-export const portfolioItems: PortfolioItem[] = [
-  {
-    id: "sermon-series",
-    title: "Rooted — Sermon Series",
-    category: "Church Graphics",
-    summary: "Editorial poster system for a teaching series.",
-    image: "/portfolio/sermon-series.svg",
-    width: 900,
-    height: 1200,
-    alt: "Sample concept poster for a sermon series titled Rooted, in charcoal and mustard gold.",
-  },
-  {
-    id: "event-flyer",
-    title: "Night Market — Event Flyer",
-    category: "Event Flyer",
-    summary: "Bold typographic flyer for a weekend market.",
-    image: "/portfolio/event-flyer.svg",
-    width: 900,
-    height: 1200,
-    alt: "Sample concept event flyer titled Night Market in mustard gold, charcoal and off-white.",
-  },
-  {
-    id: "brand-identity",
-    title: "Kopano — Brand Identity",
-    category: "Brand Identity",
-    summary: "Stationery suite built around a geometric monogram.",
-    image: "/portfolio/brand-identity.svg",
-    width: 1200,
-    height: 900,
-    fit: "contain",
-    alt: "Sample brand identity mockup showing business cards and letterhead for Kopano.",
-  },
-  {
-    id: "social-posts",
-    title: "Kopano Coffee — Social Posts",
-    category: "Brand Identity",
-    summary: "A cohesive set of social media post templates.",
-    image: "/portfolio/social-posts.svg",
-    width: 900,
-    height: 1200,
-    alt: "Sample social media post designs for a fictional coffee brand in charcoal and gold.",
-  },
-  {
-    id: "product-branding",
-    title: "Lerato — Packaging & Labels",
-    category: "Brand Identity",
-    summary: "Label system and packaging for a natural skincare line.",
-    image: "/portfolio/product-branding.svg",
-    width: 1200,
-    height: 900,
-    fit: "contain",
-    alt: "Sample packaging mockup for a fictional skincare brand named Lerato.",
-  },
-  {
-    id: "youth-poster",
-    title: "Unlocked — Youth Night",
-    category: "Event Flyer",
-    summary: "High-energy typographic poster for a youth event.",
-    image: "/portfolio/youth-poster.svg",
-    width: 900,
-    height: 1200,
-    alt: "Sample event poster titled Unlocked Youth Night in gold on a charcoal background.",
-  },
-];
+export const categoryTintClasses: Record<PortfolioCategory, string> = {
+  "Event Flyer":
+    "bg-[#f7ecd4]/95 text-[#5f460f] ring-[#c49a1a]/35",
+  "Church Graphics":
+    "bg-[#e7eef5]/95 text-[#27445c] ring-[#4b6f8f]/30",
+  "Brand Identity":
+    "bg-[#e9f1e9]/95 text-[#2f4f38] ring-[#557a5f]/30",
+};
+
+export function isPortfolioCategory(
+  value: unknown,
+): value is PortfolioCategory {
+  return (
+    typeof value === "string" &&
+    (PORTFOLIO_CATEGORIES as readonly string[]).includes(value)
+  );
+}
+
+export function isPortfolioTag(value: unknown): value is PortfolioTag {
+  return (
+    typeof value === "string" &&
+    (PORTFOLIO_TAGS as readonly string[]).includes(value)
+  );
+}

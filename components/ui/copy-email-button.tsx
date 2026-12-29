@@ -32,11 +32,21 @@ export function CopyEmailButton({
       const textarea = document.createElement("textarea");
       textarea.value = email;
       textarea.setAttribute("readonly", "");
+      textarea.setAttribute("aria-hidden", "true");
       textarea.style.position = "fixed";
+      textarea.style.top = "0";
+      textarea.style.left = "-9999px";
       textarea.style.opacity = "0";
       document.body.appendChild(textarea);
+      textarea.focus();
       textarea.select();
-      const ok = document.execCommand("copy");
+      textarea.setSelectionRange(0, email.length);
+      let ok = false;
+      try {
+        ok = document.execCommand("copy");
+      } catch {
+        ok = false;
+      }
       document.body.removeChild(textarea);
       return ok;
     };
@@ -72,21 +82,27 @@ export function CopyEmailButton({
       title="Copy email address"
       aria-label={`Copy email address ${email}`}
       className={cn(
-        "group inline-flex max-w-full items-center gap-2 rounded-lg border px-3.5 py-2.5 text-sm font-medium transition-[border-color,background-color,transform] duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold-dark focus-visible:ring-offset-2 active:scale-[0.98]",
+        "group inline-flex max-w-full flex-wrap items-center gap-x-2 gap-y-1 rounded-lg border px-3.5 py-2.5 text-sm font-medium transition-[border-color,background-color,transform] duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold-dark focus-visible:ring-offset-2 active:scale-[0.98]",
         tone === "light"
           ? "border-neutral-300 bg-white text-brand-black hover:border-brand-gold focus-visible:ring-offset-white"
           : "border-white/20 bg-white/5 text-white hover:border-brand-gold-light focus-visible:ring-offset-brand-black",
         className,
       )}
     >
-      <Mail
-        className={cn(
-          "h-4 w-4 shrink-0",
-          tone === "light" ? "text-brand-gold-dark" : "text-brand-gold-light",
-        )}
-        aria-hidden="true"
-      />
-      {showEmail ? <span className="truncate">{email}</span> : null}
+      <span className="inline-flex min-w-0 items-center gap-2">
+        <Mail
+          className={cn(
+            "h-4 w-4 shrink-0",
+            tone === "light"
+              ? "text-brand-gold-dark"
+              : "text-brand-gold-light",
+          )}
+          aria-hidden="true"
+        />
+        {showEmail ? (
+          <span className="whitespace-nowrap">{email}</span>
+        ) : null}
+      </span>
       <span
         className={cn(
           "inline-flex shrink-0 items-center gap-1 text-xs font-bold",

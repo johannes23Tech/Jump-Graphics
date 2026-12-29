@@ -2,10 +2,13 @@ import Link from "next/link";
 import { Suspense } from "react";
 
 import { HeaderNav } from "@/components/layout/header-nav";
+import { BrandLogo } from "@/components/layout/brand-logo";
 import { buttonClasses } from "@/components/ui/button";
 import { brand } from "@/config/brand";
 import { navigation } from "@/config/site";
+import { getBusinessSettings } from "@/lib/business-settings/get-business-settings";
 import { createClient } from "@/lib/supabase/server";
+import { whatsappInquiryUrl } from "@/lib/utils/whatsapp";
 
 const SIGNED_OUT_ACCOUNT = {
   accountHref: "/login?next=%2Faccount",
@@ -21,6 +24,7 @@ const SIGNED_IN_ACCOUNT = {
 
 async function AuthAwareHeader() {
   let signedIn = false;
+  let whatsappHref: string | undefined;
 
   try {
     const supabase = await createClient();
@@ -30,8 +34,18 @@ async function AuthAwareHeader() {
     signedIn = false;
   }
 
+  try {
+    const settings = await getBusinessSettings();
+    whatsappHref = whatsappInquiryUrl(settings.whatsapp);
+  } catch {
+    whatsappHref = undefined;
+  }
+
   return (
-    <HeaderNav {...(signedIn ? SIGNED_IN_ACCOUNT : SIGNED_OUT_ACCOUNT)} />
+    <HeaderNav
+      {...(signedIn ? SIGNED_IN_ACCOUNT : SIGNED_OUT_ACCOUNT)}
+      whatsappHref={whatsappHref}
+    />
   );
 }
 
@@ -48,12 +62,7 @@ function HeaderFallback() {
           className="flex shrink-0 items-center gap-2.5"
           aria-label={`${brand.name} home`}
         >
-          <span
-            aria-hidden="true"
-            className="flex h-8 w-8 items-center justify-center rounded-md bg-brand-black text-sm font-black tracking-tight text-brand-gold-light"
-          >
-            J
-          </span>
+          <BrandLogo className="border border-neutral-200" />
           <span className="text-[15px] font-black tracking-tight text-brand-black sm:text-base">
             {brand.name}
           </span>

@@ -5,6 +5,7 @@ import type { User } from "@supabase/supabase-js";
 import {
   ArrowRight,
   ClipboardList,
+  Images,
   Mail,
   Package,
   ScrollText,
@@ -56,7 +57,7 @@ function AdminDashboardSkeleton() {
     <div aria-hidden="true" className="space-y-6">
       <Skeleton className="h-44 w-full rounded-xl" />
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {Array.from({ length: 5 }).map((_, index) => (
+        {Array.from({ length: 6 }).map((_, index) => (
           <Skeleton key={index} className="h-36 w-full rounded-xl" />
         ))}
       </div>
@@ -100,6 +101,14 @@ const toolCards = [
     description: "Edit the service catalogue, pricing and revision inclusions.",
     href: "/admin/services",
     icon: Package,
+    permission: PERMISSIONS.SERVICES_MANAGE,
+  },
+  {
+    key: "portfolio",
+    title: "Portfolio",
+    description: "Upload and manage the work shown in the homepage gallery.",
+    href: "/admin/portfolio",
+    icon: Images,
     permission: PERMISSIONS.SERVICES_MANAGE,
   },
   {
@@ -159,6 +168,7 @@ async function AdminContent() {
   const permissions: Record<(typeof toolCards)[number]["key"], boolean> = {
     designers: canManageDesigners,
     services: canManageServices,
+    portfolio: canManageServices,
     messages: canManageOrders,
     settings: canEditSettings,
     audit: canReadAudit,
